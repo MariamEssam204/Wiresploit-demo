@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Snapshots Library - WireSploit</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* DARK THEME (default) — from document 6 */
+    --on-surface: #e2e8f0;
+    --error: #ff6b6b;
+    --on-secondary: #060f16;
+    --primary-fixed: #58a6ff;
+    --surface-container-high: #1c2632;
+    --on-surface-variant: #94a3b8;
+    --on-error: #ffffff;
+    --surface-container-lowest: #060f16;
+    --tertiary: #4b5a70;
+    --inverse-surface: #f0f1f2;
+    --on-tertiary-container: #f6f8ff;
+    --tertiary-fixed: #d3e4fe;
+    --surface-dim: #0b141c;
+    --on-primary-fixed: #001849;
+    --inverse-primary: #58a6ff;
+    --outline: #475569;
+    --surface-container: #141c24;
+    --on-background: #f8fafc;
+    --tertiary-container: #63738a;
+    --on-primary-container: #f8f7ff;
+    --secondary: #565e74;
+    --primary: #58a6ff;
+    --on-error-container: #93000a;
+    --on-primary: #0b141c;
+    --inverse-on-surface: #191c1d;
+    --surface-variant: #1e293b;
+    --surface-container-low: #0f172a;
+    --on-tertiary: #ffffff;
+    --outline-variant: #334155;
+    --secondary-container: #1e293b;
+    --surface-container-highest: #313a43;
+    --on-secondary-container: #cbd5e1;
+    --error-container: #450a0a;
+    --surface-bright: #313a43;
+    --secondary-fixed: #1e293b;
+    --primary-container: #58a6ff;
+    --surface: #0b141c;
+    --background: #060f16;
+
+    --shadow-elev: 0 10px 30px rgba(0,0,0,0.45);
+    --scroll-thumb: #334155;
+    --scroll-thumb-hover: #475569;
+    --green-text: #4ade80;
+    --glow: 0 0 10px rgba(88, 166, 255, 0.4);
+  }
+
+  html.light {
+    --on-surface: #191c1d;
+    --error: #ba1a1a;
+    --on-secondary: #ffffff;
+    --primary-fixed: #dae1ff;
+    --surface-container-high: #e7e8e9;
+    --on-surface-variant: #424656;
+    --on-error: #ffffff;
+    --surface-container-lowest: #ffffff;
+    --tertiary: #4b5a70;
+    --inverse-surface: #2e3132;
+    --on-tertiary-container: #f6f8ff;
+    --tertiary-fixed: #d3e4fe;
+    --surface-dim: #d9dadb;
+    --on-primary-fixed: #001849;
+    --inverse-primary: #b3c5ff;
+    --outline: #727687;
+    --surface-container: #edeeef;
+    --on-background: #191c1d;
+    --tertiary-container: #63738a;
+    --on-primary-container: #f8f7ff;
+    --secondary: #565e74;
+    --primary: #0050cb;
+    --on-error-container: #93000a;
+    --on-primary: #ffffff;
+    --inverse-on-surface: #f0f1f2;
+    --surface-variant: #e1e3e4;
+    --surface-container-low: #f3f4f5;
+    --on-tertiary: #ffffff;
+    --outline-variant: #c2c6d8;
+    --secondary-container: #dae2fd;
+    --surface-container-highest: #e1e3e4;
+    --on-secondary-container: #5c647a;
+    --error-container: #ffdad6;
+    --surface-bright: #f8f9fa;
+    --secondary-fixed: #dae2fd;
+    --primary-container: #0066ff;
+    --surface: #f8f9fa;
+    --background: #f8f9fa;
+
+    --shadow-elev: 0 2px 12px rgba(15,20,30,0.06);
+    --scroll-thumb: #c2c6d8;
+    --scroll-thumb-hover: #727687;
+    --green-text: #16a34a;
+    --glow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background-color: var(--background);
+    color: var(--on-surface);
+    font-family: 'Inter', sans-serif;
+    transition: background-color .25s ease, color .25s ease;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 10px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    font-family: 'Material Symbols Outlined';
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .glow-text { text-shadow: var(--glow); }
+  .data-row:hover { background-color: color-mix(in srgb, var(--primary) 5%, transparent); }
+  .data-row { cursor: pointer; }
+
+  /* ===== UNIFIED TOPBAR ===== */
+  .topbar { display:flex; align-items:center; justify-content:space-between; height:64px; padding:0 24px; position:sticky; top:0; z-index:50; background-color: var(--surface-container); border-bottom:1px solid var(--outline-variant); }
+  .topbar-left { display:flex; align-items:center; gap:32px; }
+  .logo { font-size:20px; font-weight:900; color:var(--primary); letter-spacing:-0.02em; font-family:'Inter',sans-serif; }
+  .main-nav { display:flex; align-items:center; gap:24px; height:100%; }
+  .main-nav a { text-decoration:none; color:var(--on-surface-variant); font-weight:500; font-size:14px; padding:8px 0; border-bottom:2px solid transparent; }
+  .main-nav a.active { color:var(--primary); font-weight:700; border-bottom-color:var(--primary); }
+  .topbar-search { flex:1; max-width:360px; margin:0 24px; position:relative; display:flex; align-items:center; }
+  .topbar-search .material-symbols-outlined { position:absolute; left:12px; color:var(--on-surface-variant); font-size:20px; }
+  .topbar-search input { width:100%; background-color:var(--surface-container-low); border:1px solid var(--outline-variant); border-radius:9999px; padding:8px 16px 8px 40px; font-size:14px; color:var(--on-surface); font-family:'Inter',sans-serif; }
+  .topbar-search input::placeholder { color:var(--on-surface-variant); opacity:0.6; }
+  .topbar-right { display:flex; align-items:center; gap:8px; }
+  .timer-chip { display:flex; align-items:center; gap:6px; padding:6px 12px; border-radius:8px; background-color:var(--surface-container-low); border:1px solid var(--outline-variant); color:var(--primary); font-size:12px; font-weight:700; font-family:'JetBrains Mono',monospace; }
+  .icon-btn { background:none; border:none; padding:8px; border-radius:9999px; color:var(--on-surface-variant); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .icon-btn:hover { color:var(--primary); background-color:var(--surface-container-high); }
+  .avatar { width:32px; height:32px; border-radius:9999px; background-color:var(--secondary-container); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--on-secondary-container); border:1px solid var(--outline-variant); margin-left:8px; }
+  .theme-toggle-btn { background:none; border:none; padding:8px; border-radius:9999px; color: var(--on-surface-variant); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .theme-toggle-btn:hover { color: var(--primary); background-color: var(--surface-container-high); }
+
+  /* ===== UNIFIED SIDEBAR ===== */
+  .app-body { display:flex; align-items:flex-start; }
+  .sidebar { position:sticky; top:64px; height:calc(100vh - 64px); width:280px; flex-shrink:0; background-color:var(--surface-container-lowest); border-right:1px solid var(--outline-variant); display:flex; flex-direction:column; padding:16px; overflow-y:auto; }
+  .sidebar-header { padding:0 4px; margin-bottom:32px; }
+  .sidebar-header h2 { margin:0 0 4px 0; font-size:28px; font-weight:600; letter-spacing:-0.01em; color:var(--on-surface); }
+  .sidebar-header p { margin:0; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; opacity:0.7; color:var(--on-surface-variant); }
+  .sidebar-nav { flex:1; display:flex; flex-direction:column; gap:4px; }
+  .sidebar-nav a { display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:8px; text-decoration:none; color:var(--on-surface-variant); font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; }
+  .sidebar-nav a:hover { background-color:var(--surface-container-high); color:var(--primary); }
+  .sidebar-nav a.active { background-color:var(--secondary-container); color:var(--primary); }
+  .sidebar-footer { border-top:1px solid var(--outline-variant); padding-top:16px; }
+  .sidebar-footer .logout-link { display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:8px; text-decoration:none; color:var(--error); font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; }
+  .sidebar-footer .logout-link:hover { background-color: color-mix(in srgb, var(--error) 15%, transparent); }
+  .main-content-wrap { flex:1; min-width:0; }
+
+  table { border-collapse: collapse; width:100%; text-align:left; }
+  input, select { font-family:'Inter',sans-serif; }
+  input:focus, select:focus { outline: none; border-color: var(--primary); }
+  input::placeholder { color: var(--on-surface-variant); opacity: .6; }
+
+  .page-btn { width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:14px; color: var(--on-surface-variant); cursor:pointer; }
+  .page-btn:hover { background-color: var(--surface-container-high); }
+  .page-btn.active { background-color: var(--primary); color: var(--on-primary); font-weight:700; }
+
+  @media (max-width: 1024px) {
+    .sidebar, .main-nav, .topbar-search { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Unified Topbar -->
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="logo glow-text">WireSploit</span>
+    <nav class="main-nav">
+      <a href="#">Dashboard</a>
+      <a href="#">Metrics</a>
+      <a href="#">Logs</a>
+      <a href="#">View</a>
+    </nav>
+  </div>
+  <div class="topbar-search">
+    <span class="material-symbols-outlined">search</span>
+    <input type="text" placeholder="Global search...">
+  </div>
+  <div class="topbar-right">
+    <div class="timer-chip">
+      <span class="material-symbols-outlined" style="font-size:16px;">timer</span>
+      <span>04:12:09</span>
+    </div>
+    <button class="icon-btn"><span class="material-symbols-outlined">verified_user</span></button>
+    <button id="themeToggle" class="theme-toggle-btn"><span class="material-symbols-outlined">dark_mode</span></button>
+    <div class="avatar">OP</div>
+  </div>
+</header>
+
+<div class="app-body">
+  <!-- Unified Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Workspace</h2>
+      <p>Mariam (Admin)</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#"><span class="material-symbols-outlined" style="font-size:20px;">wysiwyg</span>Sessions</a>
+      <a href="#" class="active"><span class="material-symbols-outlined" style="font-size:20px;">insights</span>Snapshots</a>
+      <a href="#"><span class="material-symbols-outlined" style="font-size:20px;">settings</span>Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="#" class="logout-link"><span class="material-symbols-outlined" style="font-size:20px;">logout</span>Logout</a>
+    </div>
+  </aside>
+
+  <!-- Main Content Canvas -->
+  <main class="main-content-wrap" style="padding: 24px; background-color: var(--background); min-height: calc(100vh - 64px);">
+    <div style="max-width:1440px; margin: 0 auto;">
+
+      <!-- Header & Breadcrumbs -->
+      <div style="margin-bottom:32px;">
+        <div style="display:flex; align-items:center; gap:8px; color: var(--on-surface-variant); margin-bottom:8px;">
+          <span style="font-size:14px;">Library</span>
+          <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+          <span style="font-size:14px; font-weight:700; color: var(--on-surface);">Snapshots</span>
+        </div>
+        <h1 style="margin:0; font-size:32px; line-height:40px; letter-spacing:-0.01em; font-weight:600; color: var(--on-surface);">Forensic Library</h1>
+        <p style="margin:4px 0 0; color: var(--on-surface-variant); font-size:16px;">Review and manage high-fidelity forensic memory captures and hardware logs.</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div style="margin-bottom:24px; background-color: var(--surface-container-lowest); padding:16px; border-radius:16px; border: 1px solid var(--outline-variant); display:flex; flex-wrap:wrap; gap:16px; align-items:center; box-shadow: var(--shadow-elev);">
+        <div style="flex:1; min-width:240px; position:relative;">
+          <span class="material-symbols-outlined" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color: var(--outline);">search</span>
+          <input id="librarySearch" style="width:100%; padding: 8px 16px 8px 40px; background-color: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius:8px; font-size:14px; color: var(--on-surface);" placeholder="Search by snapshot title, operator, or hardware ID..." type="text">
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div style="display:flex; align-items:center; background-color: var(--surface-container-low); border: 1px solid var(--outline-variant); border-radius:8px; padding: 8px 12px;">
+            <span class="material-symbols-outlined" style="color: var(--outline); font-size:20px; margin-right:8px;">calendar_today</span>
+            <select style="background:transparent; border:none; font-size:14px; color: var(--on-surface); cursor:pointer;">
+              <option>All Time</option>
+              <option>Last 24 Hours</option>
+              <option>Last 7 Days</option>
+              <option>Last 30 Days</option>
+            </select>
+          </div>
+          <button class="icon-btn" style="background-color: var(--surface-container-high); border: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);"><span class="material-symbols-outlined">sort</span></button>
+          <button class="icon-btn" style="background-color: var(--surface-container-high); border: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);"><span class="material-symbols-outlined">refresh</span></button>
+        </div>
+      </div>
+
+      <!-- Data Grid -->
+      <div style="background-color: var(--surface); border-radius:24px; border: 1px solid var(--outline-variant); overflow:hidden; box-shadow: var(--shadow-elev);">
+        <table>
+          <thead style="background-color: var(--surface-container-high); border-bottom: 1px solid var(--outline-variant); color: var(--on-surface-variant);">
+            <tr>
+              <th style="padding:16px 24px; font-size:12px; font-weight:700; letter-spacing:0.05em;">Snapshot Title</th>
+              <th style="padding:16px 24px; font-size:12px; font-weight:700; letter-spacing:0.05em;">Timestamp</th>
+              <th style="padding:16px 24px; font-size:12px; font-weight:700; letter-spacing:0.05em; text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="libraryTableBody" style="">
+            <tr class="data-row selected" style="border-left: 4px solid var(--primary); background-color: color-mix(in srgb, var(--primary) 10%, transparent); border-bottom:1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);">
+              <td style="padding:16px 24px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span class="material-symbols-outlined" style="color: var(--primary);">description</span>
+                  <span class="mono" style="font-size:14px; color: var(--on-surface);">FIRMWARE_INTEGRITY_CHECK_04</span>
+                </div>
+              </td>
+              <td class="mono" style="padding:16px 24px; font-size:14px; color: var(--on-surface-variant);">2023-10-31 14:22:01.402</td>
+              <td style="padding:16px 24px; text-align:right;">
+                <button style="color: var(--primary); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:700;">Open</button>
+                <button style="color: var(--on-surface-variant); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:500;">Export</button>
+              </td>
+            </tr>
+            <tr class="data-row" style="border-left: 4px solid transparent; border-bottom:1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);">
+              <td style="padding:16px 24px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span class="material-symbols-outlined" style="color: var(--primary);">description</span>
+                  <span class="mono" style="font-size:14px; color: var(--on-surface);">SOC_BOOT_SEQUENCE_DUMP</span>
+                </div>
+              </td>
+              <td class="mono" style="padding:16px 24px; font-size:14px; color: var(--on-surface-variant);">2023-10-31 11:05:44.211</td>
+              <td style="padding:16px 24px; text-align:right;">
+                <button style="color: var(--primary); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:700;">Open</button>
+                <button style="color: var(--on-surface-variant); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:500;">Export</button>
+              </td>
+            </tr>
+            <tr class="data-row" style="border-left: 4px solid transparent; border-bottom:1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);">
+              <td style="padding:16px 24px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span class="material-symbols-outlined" style="color: var(--error);">warning</span>
+                  <span class="mono" style="font-size:14px; color: var(--on-surface);">EEPROM_STATE_CORRUPT_001</span>
+                </div>
+              </td>
+              <td class="mono" style="padding:16px 24px; font-size:14px; color: var(--on-surface-variant);">2023-10-30 23:12:09.991</td>
+              <td style="padding:16px 24px; text-align:right;">
+                <button style="color: var(--primary); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:700;">Open</button>
+                <button style="color: var(--on-surface-variant); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:500;">Export</button>
+              </td>
+            </tr>
+            <tr class="data-row" style="border-left: 4px solid transparent; border-bottom:1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);">
+              <td style="padding:16px 24px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span class="material-symbols-outlined" style="color: var(--primary);">description</span>
+                  <span class="mono" style="font-size:14px; color: var(--on-surface);">SECURE_ENCLAVE_KEY_BUFFER</span>
+                </div>
+              </td>
+              <td class="mono" style="padding:16px 24px; font-size:14px; color: var(--on-surface-variant);">2023-10-29 16:45:12.500</td>
+              <td style="padding:16px 24px; text-align:right;">
+                <button style="color: var(--primary); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:700;">Open</button>
+                <button style="color: var(--on-surface-variant); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:500;">Export</button>
+              </td>
+            </tr>
+            <tr class="data-row" style="border-left: 4px solid transparent; border-bottom:1px solid color-mix(in srgb, var(--outline-variant) 40%, transparent);">
+              <td style="padding:16px 24px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span class="material-symbols-outlined" style="color: var(--primary);">description</span>
+                  <span class="mono" style="font-size:14px; color: var(--on-surface);">GPIO_INTERRUPT_TRACE_LOG</span>
+                </div>
+              </td>
+              <td class="mono" style="padding:16px 24px; font-size:14px; color: var(--on-surface-variant);">2023-10-28 09:15:33.102</td>
+              <td style="padding:16px 24px; text-align:right;">
+                <button style="color: var(--primary); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:700;">Open</button>
+                <button style="color: var(--on-surface-variant); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:500;">Export</button>
+              </td>
+            </tr>
+            <tr class="data-row" style="border-left: 4px solid transparent;">
+              <td style="padding:16px 24px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span class="material-symbols-outlined" style="color: var(--primary);">description</span>
+                  <span class="mono" style="font-size:14px; color: var(--on-surface);">FLASH_PARTITION_TABLE_B</span>
+                </div>
+              </td>
+              <td class="mono" style="padding:16px 24px; font-size:14px; color: var(--on-surface-variant);">2023-10-27 14:02:55.776</td>
+              <td style="padding:16px 24px; text-align:right;">
+                <button style="color: var(--primary); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:700;">Open</button>
+                <button style="color: var(--on-surface-variant); background:none; border:none; padding: 6px 12px; border-radius:8px; font-size:14px; font-weight:500;">Export</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="background-color: var(--surface-container-low); padding: 16px 24px; border-top: 1px solid var(--outline-variant); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+          <p style="margin:0; font-size:14px; color: var(--on-surface-variant);">Showing 6 of 124 historical snapshots</p>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <button disabled style="display:flex; align-items:center; gap:4px; color: var(--on-surface-variant); background:none; border:none; font-size:14px; opacity:0.3;">
+              <span class="material-symbols-outlined" style="font-size:20px;">chevron_left</span> Previous
+            </button>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <span class="page-btn active">1</span>
+              <span class="page-btn">2</span>
+              <span class="page-btn">3</span>
+              <span style="color: var(--on-surface-variant); padding: 0 8px;">...</span>
+              <span class="page-btn">21</span>
+            </div>
+            <button style="display:flex; align-items:center; gap:4px; color: var(--on-surface-variant); background:none; border:none; font-size:14px;">
+              Next <span class="material-symbols-outlined" style="font-size:20px;">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- System Stats Footer -->
+      <div style="margin-top:32px; display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:24px; padding-bottom:48px;">
+        <div style="background-color: var(--surface-container-lowest); padding:16px; border-radius:16px; border: 1px solid var(--outline-variant); box-shadow: var(--shadow-elev);">
+          <p style="margin:0 0 8px; font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color: var(--on-surface-variant);">Total Storage</p>
+          <div style="display:flex; align-items:flex-end; gap:8px;">
+            <p style="margin:0; font-size:24px; font-weight:600; color: var(--on-surface);">42.8 GB</p>
+            <p style="margin:0 0 4px; font-size:12px; font-weight:700; color: var(--green-text);">+1.2 GB (24h)</p>
+          </div>
+          <div style="width:100%; background-color: var(--surface-container-highest); height:6px; border-radius:9999px; margin-top:16px;">
+            <div style="background-color: var(--primary); height:100%; border-radius:9999px; width:42%; box-shadow: var(--glow);"></div>
+          </div>
+        </div>
+        <div style="background-color: var(--surface-container-lowest); padding:16px; border-radius:16px; border: 1px solid var(--outline-variant); box-shadow: var(--shadow-elev);">
+          <p style="margin:0 0 8px; font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color: var(--on-surface-variant);">Active Hardware ID</p>
+          <p style="margin:0; font-size:24px; font-weight:600; color: var(--on-surface);">ST-ARM-32</p>
+          <p style="margin:4px 0 0; font-size:12px; color: var(--on-surface-variant);">Status: <span style="color: var(--primary);">Stable connection</span></p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+
+  function applyTheme(mode) {
+    if (mode === 'light') {
+      root.classList.add('light');
+      themeBtn.querySelector('.material-symbols-outlined').textContent = 'light_mode';
+    } else {
+      root.classList.remove('light');
+      themeBtn.querySelector('.material-symbols-outlined').textContent = 'dark_mode';
+    }
+    localStorage.setItem('wiresploit-theme', mode);
+  }
+
+  const saved = localStorage.getItem('wiresploit-theme') || 'dark';
+  applyTheme(saved);
+
+  themeBtn.addEventListener('click', () => {
+    const isLight = root.classList.contains('light');
+    applyTheme(isLight ? 'dark' : 'light');
+  });
+
+  // Row selection
+  document.querySelectorAll('.data-row').forEach(row => {
+    row.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') return;
+      document.querySelectorAll('.data-row').forEach(r => {
+        r.style.borderLeft = '4px solid transparent';
+        r.style.backgroundColor = '';
+        r.classList.remove('selected');
+      });
+      row.style.borderLeft = '4px solid var(--primary)';
+      row.style.backgroundColor = 'color-mix(in srgb, var(--primary) 10%, transparent)';
+      row.classList.add('selected');
+    });
+  });
+
+  // Search filter
+  const searchInput = document.getElementById('librarySearch');
+  searchInput.addEventListener('input', (e) => {
+    const val = e.target.value.toLowerCase();
+    document.querySelectorAll('.data-row').forEach(row => {
+      const text = row.innerText.toLowerCase();
+      row.style.display = text.includes(val) ? '' : 'none';
+    });
+  });
+</script>
+
+</body>
+</html>

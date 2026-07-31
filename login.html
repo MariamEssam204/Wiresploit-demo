@@ -1,0 +1,219 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Sign In - WireSploit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary": "#344358",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "outline-variant": "#c3c6d6",
+                        "surface-dim": "#d9dadb",
+                        "success-live": "#00c853",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#434654",
+                        "on-secondary-fixed-variant": "#3e465b",
+                        "inverse-primary": "#b3c5ff",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#39485d",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#565e74",
+                        "surface-container-high": "#e7e8e9",
+                        "outline": "#737685",
+                        "on-primary-container": "#c1cfff",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-tint": "#1155d0",
+                        "tertiary-fixed": "#d4e3fe",
+                        "surface-bright": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "error-critical": "#ba1a1a",
+                        "primary-container": "#0050cb",
+                        "surface": "#f8f9fa",
+                        "tertiary-container": "#4b5a70",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-container": "#edeeef",
+                        "primary-fixed": "#dae1ff",
+                        "on-secondary-container": "#5a6278",
+                        "on-tertiary-fixed": "#0c1c2f",
+                        "on-primary-fixed": "#001849",
+                        "outline-dim": "#727687",
+                        "tertiary-fixed-dim": "#b8c7e1",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#c2d1eb",
+                        "on-surface": "#191c1d",
+                        "secondary-container": "#d7dff9",
+                        "secondary-fixed": "#dae2fc",
+                        "background": "#f8f9fa",
+                        "primary": "#003b9a",
+                        "data-blue": "#0066ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem",
+                        "card": "24px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "container-max": "1440px",
+                        "xs": "4px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "data-value": ["JetBrains Mono"],
+                        "headline-md": ["Inter"],
+                        "code-sm": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-brand": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "code-md": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .pcb-pattern {
+            background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0);
+            background-size: 32px 32px;
+            opacity: 0.4;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- Atmospheric Background Layers -->
+<div class="fixed inset-0 pcb-pattern pointer-events-none"></div>
+<div class="fixed inset-0 bg-gradient-to-tr from-surface-container-low via-transparent to-transparent pointer-events-none"></div>
+<main class="flex-1 flex flex-col items-center justify-center px-gutter py-lg relative z-10">
+<!-- Minimal Login Card -->
+<div class="w-full max-w-[440px] bg-surface-container-lowest border border-outline-variant/30 rounded-card shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden">
+<div class="p-lg flex flex-col gap-lg">
+<!-- Brand Header -->
+<div class="flex flex-col items-center text-center gap-sm mb-sm">
+
+<h1 class="text-primary font-display-brand text-5xl font-bold tracking-tight">WireSploit</h1>
+
+</div>
+<!-- Form Section -->
+<form class="flex flex-col gap-md" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="flex flex-col gap-xs">
+<label class="text-on-surface text-body-lg font-bold ml-1" for="email">Email</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-md flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]" data-icon="alternate_email">alternate_email</span>
+</div>
+<input class="w-full pl-[46px] pr-md py-[14px] bg-surface-bright border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all text-on-surface outline-none placeholder:text-outline-variant" id="email" placeholder="name@company.com" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-xs">
+<label class="text-on-surface text-body-lg font-bold ml-1" for="password">Password</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-md flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]" data-icon="lock">lock</span>
+</div>
+<input class="w-full pl-[46px] pr-[46px] py-[14px] bg-surface-bright border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary/10 focus:border-primary transition-all text-on-surface outline-none placeholder:text-outline-variant" id="password" placeholder="••••••••" type="password">
+<button class="absolute inset-y-0 right-0 pr-md flex items-center text-outline hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility" id="password-toggle">visibility</span>
+</button>
+</div>
+</div>
+<!-- Form Extras -->
+<div class="flex items-center justify-between px-xs py-xs">
+<label class="flex items-center gap-sm cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 transition-all cursor-pointer" type="checkbox">
+</div>
+<span class="text-body-lg text-secondary group-hover:text-on-surface transition-colors">Remember me</span>
+</label>
+<a class="text-body-lg font-bold text-primary hover:text-primary-container transition-colors" href="#">Forgot Password?</a>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-md pt-xs">
+<button class="w-full h-[52px] bg-primary-container hover:bg-primary-container/90 text-on-primary font-bold rounded-xl shadow-sm transition-all transform active:scale-[0.98]">
+                            Sign In
+                        </button>
+<div class="flex items-center gap-md py-xs">
+<div class="h-px flex-1 bg-outline-variant/30"></div>
+<span class="text-label-caps text-outline uppercase tracking-widest">or</span>
+<div class="h-px flex-1 bg-outline-variant/30"></div>
+</div>
+<button class="w-full h-[52px] border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-bold rounded-xl transition-all flex items-center justify-center gap-sm">
+<svg class="w-5 h-5" viewBox="0 0 23 23" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 1h10v10H1z" fill="#f35325"></path>
+<path d="M12 1h10v10H12z" fill="#81bc06"></path>
+<path d="M1 12h10v10H1z" fill="#05a6f0"></path>
+<path d="M12 12h10v10H12z" fill="#ffba08"></path>
+</svg>
+                            Continue with Microsoft
+                        </button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="py-lg w-full flex flex-col items-center gap-sm">
+<div class="flex items-center gap-lg">
+<a class="text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Privacy</a>
+<a class="text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Documentation</a>
+<a class="text-body-sm text-outline hover:text-on-surface transition-colors" href="#">Support</a>
+</div>
+<p class="text-code-sm text-outline-variant font-medium uppercase tracking-tighter">Version 1.0.4-Stable</p>
+</footer>
+<script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('password-toggle');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        // Simple input focus interaction
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').style.color = '#0050cb';
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('.material-symbols-outlined').style.color = '';
+            });
+        });
+    </script>
+
+
+</body></html>
