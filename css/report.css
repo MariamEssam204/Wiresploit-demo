@@ -1,0 +1,135 @@
+/* ===== PRINT STYLES ===== */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    .page-break {
+        page-break-before: always;
+    }
+    body {
+        background: white !important;
+    }
+    main {
+        margin-left: 0 !important;
+    }
+    .report-page {
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .side-nav,
+    header {
+        display: none !important;
+    }
+    main.md\:ml-\[280px\] {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+}
+
+/* ===== CUSTOM BACKGROUNDS ===== */
+.hatched-bg {
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(0, 80, 203, 0.05) 5px, rgba(0, 80, 203, 0.05) 10px);
+}
+
+.hex-grid {
+    background-size: 20px 20px;
+    background-image: radial-gradient(circle, #c2c6d8 1px, transparent 1px);
+}
+
+/* ===== MATERIAL ICONS ===== */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+    font-family: 'Material Symbols Outlined';
+}
+
+/* ===== MONOSPACE ===== */
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===== SCROLLBAR ===== */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    padding: 4px;
+    border-radius: 9999px;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    font-size: 24px;
+}
+.theme-toggle-btn:hover {
+    color: var(--primary);
+}
+
+/* ===== ICON BUTTON ===== */
+.icon-btn {
+    background: none;
+    border: none;
+    padding: 4px;
+    border-radius: 9999px;
+    color: var(--on-surface-variant);
+    cursor: pointer;
+    font-size: 24px;
+}
+.icon-btn:hover {
+    color: var(--primary);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+.animate-pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ===== TAILWIND OVERRIDES ===== */
+.rounded-card {
+    border-radius: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .main-nav {
+        display: none !important;
+    }
+    .side-nav {
+        display: none !important;
+    }
+    main.md\:ml-\[280px\] {
+        margin-left: 0 !important;
+    }
+    .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+    .grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .grid-cols-16 {
+        grid-template-columns: repeat(8, 1fr) !important;
+    }
+    .text-\[64px\] {
+        font-size: 32px !important;
+    }
+    .text-\[48px\] {
+        font-size: 28px !important;
+    }
+    .min-h-\[1100px\] {
+        min-height: auto !important;
+    }
+    .p-16 {
+        padding: 16px !important;
+    }
+}

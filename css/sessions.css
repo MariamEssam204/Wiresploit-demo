@@ -1,0 +1,133 @@
+/* ============================================================
+   GLOBAL RESET & BASE
+   ============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR – WebKit (Chrome, Edge, Safari)
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #e5e7eb);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover, #d1d5db);
+}
+
+/* ============================================================
+   CUSTOM SCROLLBAR – Firefox
+   ============================================================ */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb, #e5e7eb) transparent;
+}
+
+/* ============================================================
+   DARK MODE SCROLLBAR
+   (add class="dark" to <html> or <body>)
+   ============================================================ */
+.dark {
+    --scrollbar-thumb: #4b5563;
+    --scrollbar-thumb-hover: #6b7280;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+.dark * {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* ============================================================
+   MATERIAL SYMBOLS – consistent icon rendering
+   ============================================================ */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+}
+
+/* ============================================================
+   GLASS CARD – with Safari fallback
+   ============================================================ */
+.glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px); /* Safari */
+}
+
+/* ============================================================
+   TABLE ROW HOVER – show actions on row hover
+   (use class="group-hover-visible" on the target element)
+   ============================================================ */
+.group:hover .group-hover-visible {
+    opacity: 1 !important;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINT – custom property for easy tuning
+   ============================================================ */
+:root {
+    --breakpoint-md: 768px;
+}
+
+@media (max-width: var(--breakpoint-md)) {
+    /* --- Spacing adjustments --- */
+    .px-xl {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .gap-lg {
+        gap: 16px;
+    }
+    .mx-lg {
+        margin-left: 0;
+        margin-right: 0;
+        width: 100%;
+    }
+
+    /* --- Layout --- */
+    .flex-wrap {
+        flex-wrap: wrap;
+    }
+    .w-64 {
+        width: 100%;
+    }
+
+    /* --- Component overrides (use semantic classes if possible) --- */
+    .flex-1.bg-surface-container.p-md {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    /* --- Sizing --- */
+    .w-12.h-12 {
+        width: 2rem;
+        height: 2rem;
+    }
+
+    /* --- Min-width override (use .responsive-min-width in HTML) --- */
+    .responsive-min-width {
+        min-width: 140px; /* was 200px on desktop */
+    }
+}
+
+/* ============================================================
+   OPTIONAL: Desktop min-width for .responsive-min-width
+   (define separately if not set elsewhere)
+   ============================================================ */
+.responsive-min-width {
+    min-width: 200px; /* default for larger screens */
+}

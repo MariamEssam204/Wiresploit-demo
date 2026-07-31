@@ -1,684 +1,413 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>WireSploit | Snapshot Detail - FIRMWARE_INTEGRITY_CHECK_04</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
-<style>
-  :root {
-    /* DARK THEME (default) — from document 4 */
-    --surface-container-highest: #333537;
-    --on-primary-container: #dae1ff;
-    --on-primary-fixed: #001849;
-    --secondary: #bec6e0;
-    --primary-container: #0040a4;
-    --on-error: #690005;
-    --on-background: #e1e3e4;
-    --surface-container-low: #1c1e1f;
-    --inverse-primary: #0054d6;
-    --on-primary: #002d71;
-    --on-secondary: #282f45;
-    --surface-variant: #424656;
-    --tertiary-fixed: #d3e4fe;
-    --surface-container-high: #282a2b;
-    --surface-container: #222425;
-    --on-error-container: #ffdad6;
-    --error-container: #93000a;
-    --tertiary: #b7c8e1;
-    --surface-container-lowest: #0e1112;
-    --on-tertiary: #1d3244;
-    --secondary-container: #3f465c;
-    --primary-fixed: #dae1ff;
-    --outline-variant: #424656;
-    --error: #ffb4ab;
-    --outline: #8c90a1;
-    --on-secondary-container: #dae2fd;
-    --secondary-fixed: #dae2fd;
-    --background: #191c1d;
-    --primary: #b3c5ff;
-    --surface: #191c1d;
-    --surface-bright: #35393b;
-    --on-surface: #e1e3e4;
-    --tertiary-container: #38485d;
-    --surface-dim: #111415;
-    --on-surface-variant: #c2c6d8;
-    --on-tertiary-container: #d3e4fe;
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>WireSploit | Snapshot Detail - FIRMWARE_INTEGRITY_CHECK_04</title>
 
-    --hatched-tint: rgba(179, 197, 255, 0.1);
-    --hatched-bg: #1d3244;
-    --inspector-hover: rgba(179, 197, 255, 0.1);
-    --scroll-track: #1c1e1f;
-    --scroll-thumb: #424656;
-    --scroll-thumb-hover: #8c90a1;
-    --selection-bg: var(--primary-container);
-    --selection-fg: var(--on-primary-container);
-    --shadow-elev: 0 8px 24px rgba(0,0,0,0.35);
-  }
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 
-  html.light {
-    --surface-container-highest: #e1e3e4;
-    --on-primary-container: #f8f7ff;
-    --on-primary-fixed: #001849;
-    --secondary: #565e74;
-    --primary-container: #0066ff;
-    --on-error: #ffffff;
-    --on-background: #191c1d;
-    --surface-container-low: #f3f4f5;
-    --inverse-primary: #b3c5ff;
-    --on-primary: #ffffff;
-    --on-secondary: #ffffff;
-    --surface-variant: #e1e3e4;
-    --tertiary-fixed: #d3e4fe;
-    --surface-container-high: #e7e8e9;
-    --surface-container: #edeeef;
-    --on-error-container: #93000a;
-    --error-container: #ffdad6;
-    --tertiary: #4b5a70;
-    --surface-container-lowest: #ffffff;
-    --on-tertiary: #ffffff;
-    --secondary-container: #dae2fd;
-    --primary-fixed: #dae1ff;
-    --outline-variant: #c2c6d8;
-    --error: #ba1a1a;
-    --outline: #727687;
-    --on-secondary-container: #5c647a;
-    --secondary-fixed: #dae2fd;
-    --background: #f8f9fa;
-    --primary: #0050cb;
-    --surface: #f8f9fa;
-    --surface-bright: #f8f9fa;
-    --on-surface: #191c1d;
-    --tertiary-container: #63738a;
-    --surface-dim: #d9dadb;
-    --on-surface-variant: #424656;
-    --on-tertiary-container: #f6f8ff;
-
-    --hatched-tint: rgba(0, 102, 255, 0.1);
-    --hatched-bg: #dae1ff;
-    --inspector-hover: rgba(0, 80, 203, 0.05);
-    --scroll-track: #f1f1f1;
-    --scroll-thumb: #c2c6d8;
-    --scroll-thumb-hover: #727687;
-    --selection-bg: var(--primary-fixed);
-    --selection-fg: var(--on-primary-fixed);
-    --shadow-elev: 0 2px 10px rgba(15,20,30,0.06);
-  }
-
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background-color: var(--background);
-    color: var(--on-surface);
-    font-family: 'Inter', sans-serif;
-    transition: background-color .25s ease, color .25s ease;
-  }
-  ::selection { background: var(--selection-bg); color: var(--selection-fg); }
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: var(--scroll-track); }
-  ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
-
-  .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    display: inline-block;
-    vertical-align: middle;
-    font-family: 'Material Symbols Outlined';
-  }
-  .mono { font-family: 'JetBrains Mono', monospace; }
-  .hatched-pattern {
-    background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, var(--hatched-tint) 5px, var(--hatched-tint) 10px);
-    background-color: var(--hatched-bg);
-  }
-  .data-inspector-row:hover { background-color: var(--inspector-hover); }
-
-  a, button { transition: all .15s ease; cursor: pointer; }
-
-  /* layout utilities */
-  .flex { display: flex; }
-  .flex-col { flex-direction: column; }
-  .flex-1 { flex: 1 1 0%; }
-  .flex-2 { flex: 2 1 0%; }
-  .flex-wrap { flex-wrap: wrap; }
-  .items-center { align-items: center; }
-  .items-end { align-items: flex-end; }
-  .justify-between { justify-content: space-between; }
-  .justify-end { justify-content: flex-end; }
-  .shrink-0 { flex-shrink: 0; }
-  .grid { display: grid; }
-  .relative { position: relative; }
-  .absolute { position: absolute; }
-  .sticky { position: sticky; }
-  .top-0 { top: 0; }
-  .inset-0 { top:0; left:0; right:0; bottom:0; }
-  .z-10 { z-index: 10; }
-  .z-40 { z-index: 40; }
-  .z-50 { z-index: 50; }
-  .overflow-hidden { overflow: hidden; }
-  .overflow-auto { overflow: auto; }
-  .overflow-y-auto { overflow-y: auto; }
-  .overflow-x-auto { overflow-x: auto; }
-  .w-full { width: 100%; }
-  .h-full { height: 100%; }
-  .rounded { border-radius: 4px; }
-  .rounded-lg { border-radius: 8px; }
-  .rounded-xl { border-radius: 12px; }
-  .rounded-card { border-radius: 20px; }
-  .rounded-full { border-radius: 9999px; }
-  .border { border: 1px solid var(--outline-variant); }
-  .border-b { border-bottom: 1px solid var(--outline-variant); }
-  .border-t { border-top: 1px solid var(--outline-variant); }
-  .border-r { border-right: 1px solid var(--outline-variant); }
-  .border-l { border-left: 1px solid var(--outline-variant); }
-  .gap-xs { gap: 4px; }
-  .gap-sm { gap: 8px; }
-  .gap-md { gap: 16px; }
-  .gap-lg { gap: 24px; }
-  .gap-xl { gap: 32px; }
-  .p-xs { padding: 4px; }
-  .p-sm { padding: 8px; }
-  .p-md { padding: 16px; }
-  .p-lg { padding: 24px; }
-  .p-xl { padding: 32px; }
-  .px-sm { padding-left: 8px; padding-right: 8px; }
-  .px-md { padding-left: 16px; padding-right: 16px; }
-  .px-lg { padding-left: 24px; padding-right: 24px; }
-  .px-xl { padding-left: 32px; padding-right: 32px; }
-  .py-1 { padding-top: 4px; padding-bottom: 4px; }
-  .py-2 { padding-top: 8px; padding-bottom: 8px; }
-  .py-sm { padding-top: 8px; padding-bottom: 8px; }
-  .py-md { padding-top: 16px; padding-bottom: 16px; }
-  .mb-xs { margin-bottom: 4px; }
-  .mb-sm { margin-bottom: 8px; }
-  .mb-md { margin-bottom: 16px; }
-  .mb-xl { margin-bottom: 32px; }
-  .mt-auto { margin-top: auto; }
-  .mt-md { margin-top: 16px; }
-  .mx-sm { margin-left: 8px; margin-right: 8px; }
-  .ml-md { margin-left: 16px; }
-  .font-bold { font-weight: 700; }
-  .font-black { font-weight: 900; }
-  .font-semibold { font-weight: 600; }
-  .font-medium { font-weight: 500; }
-  .uppercase { text-transform: uppercase; }
-  .tracking-tight { letter-spacing: -0.02em; }
-  .tracking-widest { letter-spacing: 0.1em; }
-  .leading-relaxed { line-height: 1.6; }
-  .opacity-40 { opacity: 0.4; }
-  .opacity-50 { opacity: 0.5; }
-  .opacity-60 { opacity: 0.6; }
-  .opacity-70 { opacity: 0.7; }
-  .opacity-80 { opacity: 0.8; }
-  .break-all { word-break: break-all; }
-  .divide-y > * + * { border-top: 1px solid var(--outline-variant); }
-  table { border-collapse: collapse; width: 100%; text-align: left; }
-  input::placeholder { color: var(--on-surface-variant); opacity: .5; }
-  input:focus { outline: none; }
-
-  @keyframes pulseDot { 0%,100% { opacity:1; } 50% { opacity:.4; } }
-  .animate-pulse { animation: pulseDot 1.6s ease-in-out infinite; }
-  @keyframes pingRing { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.4); opacity: 0; } }
-  .animate-ping { animation: pingRing 1.6s cubic-bezier(0,0,0.2,1) infinite; }
-
-  .theme-toggle-btn { background:none; border:none; padding:8px; border-radius:8px; color: var(--on-surface-variant); }
-  .theme-toggle-btn:hover { color: var(--primary); background-color: var(--surface-container-high); }
-
-  .icon-btn { color: var(--on-surface-variant); padding: 8px; border-radius: 8px; background:none; border:none; }
-  .icon-btn:hover { color: var(--primary); background-color: var(--surface-container-high); }
-
-  nav a { text-decoration:none; color: var(--on-surface-variant); font-weight:500; padding: 8px 0; }
-  nav a.active { color: var(--primary); font-weight:700; border-bottom: 2px solid var(--primary); padding-bottom: 6px; }
-
-  .badge-pill { padding: 2px 8px; border-radius: 9999px; font-size: 10px; font-weight: 900; }
-
-  @media (max-width: 1024px) {
-    aside.side-nav { display: none; }
-    main.main-content { padding-left: 0 !important; }
-    nav.main-nav { display: none; }
-  }
-</style>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/snapshot-detail.css">
 </head>
 <body>
 
-<!-- TopAppBar -->
-<header class="flex justify-between items-center px-lg w-full sticky top-0 z-50" style="background-color: var(--surface-container); border-bottom: 1px solid var(--outline-variant); height: 64px;">
-  <div class="flex items-center gap-xl">
-    <span style="font-size:20px; font-weight:900; color: var(--primary); letter-spacing:-0.02em;">WireSploit</span>
-    <nav class="main-nav flex items-center gap-xl" style="height:100%;">
-      <a href="#">Dashboard</a>
-      <a href="#" class="active">Metrics</a>
-      <a href="#">Logs</a>
-      <a href="#">View</a>
-    </nav>
-  </div>
-  <div class="flex-1" style="max-width: 28rem; margin: 0 32px;">
-    <div class="relative flex items-center">
-      <span class="material-symbols-outlined absolute" style="left:12px; color: var(--on-surface-variant); font-size:20px;">search</span>
-      <input type="text" placeholder="Search logs, memory addresses, or symbols..."
-        style="width:100%; background-color: var(--surface-container-high); border:none; border-radius:9999px; padding: 8px 16px 8px 40px; font-size:14px; color: var(--on-surface);">
-    </div>
-  </div>
-  <div class="flex items-center gap-md">
-    <div class="flex items-center gap-sm" style="margin-right:16px;">
-      <button class="icon-btn flex items-center gap-sm">
-        <span class="material-symbols-outlined">add</span>
-        <span style="font-size:14px; font-weight:500;">New Session</span>
-      </button>
-      <div class="flex items-center gap-sm" style="padding: 6px 12px; border-radius: 9999px; background-color: color-mix(in srgb, var(--error) 10%, transparent); border: 1px solid color-mix(in srgb, var(--error) 20%, transparent);">
-        <span class="animate-pulse" style="width:8px; height:8px; border-radius:9999px; background-color: var(--error); display:inline-block;"></span>
-        <span style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color: var(--error);">Recording</span>
-      </div>
-    </div>
-    <button style="background-color: var(--primary-container); color: var(--on-primary-container); padding: 8px 16px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); font-weight:600; font-size:14px; box-shadow: var(--shadow-elev);">Stop Session</button>
-    <div style="height:24px; width:1px; background-color: var(--outline-variant); margin: 0 8px;"></div>
-    <div class="flex items-center gap-sm">
-      <button id="themeToggle" class="material-symbols-outlined theme-toggle-btn">dark_mode</button>
-      <button class="material-symbols-outlined icon-btn">settings</button>
-      <div style="width:32px; height:32px; border-radius:9999px; background-color: var(--secondary-container); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color: var(--on-secondary-container); border: 1px solid var(--outline-variant);">OP</div>
-    </div>
-  </div>
-</header>
-
-<!-- SideNavBar -->
-<aside class="side-nav flex flex-col p-md" style="position: fixed; left:0; top:64px; height: calc(100vh - 64px); width: 280px; background-color: var(--surface-container-lowest); border-right: 1px solid var(--outline-variant); z-index:40;">
-  <div class="mb-xl" style="padding: 0 4px;">
-    <div class="flex flex-col gap-xs mb-md">
-      <h2 style="margin:0; font-size:32px; font-weight:600; letter-spacing:-0.01em; color: var(--on-surface);">Workspace</h2>
-      <p style="margin:0; font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; opacity:0.8; color: var(--on-surface-variant);">Mariam (Admin)</p>
-    </div>
-  </div>
-  <nav class="flex-1" style="display:flex; flex-direction:column; gap:4px;">
-    <a class="flex items-center gap-md px-md py-sm rounded-lg" href="#" style="text-decoration:none; color: var(--on-surface-variant); font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;">
-      <span class="material-symbols-outlined" style="font-size:20px;">wysiwyg</span>Sessions
-    </a>
-    <a class="flex items-center gap-md px-md py-sm rounded-lg" href="#" style="text-decoration:none; background-color: var(--secondary-container); color: var(--primary); font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;">
-      <span class="material-symbols-outlined" style="font-size:20px; color: var(--primary);">insights</span>Snapshots
-    </a>
-    <a class="flex items-center gap-md px-md py-sm rounded-lg" href="#" style="text-decoration:none; color: var(--on-surface-variant); font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;">
-      <span class="material-symbols-outlined" style="font-size:20px;">settings</span>Settings
-    </a>
-  </nav>
-  <div class="mt-auto border-t pt-md">
-    <a class="flex items-center gap-md px-md py-sm rounded-lg" href="#" style="text-decoration:none; color: var(--error); font-size:11px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;">
-      <span class="material-symbols-outlined" style="font-size:20px;">logout</span>Logout
-    </a>
-  </div>
-</aside>
-
-<!-- Main Content Canvas -->
-<main class="main-content" style="padding-left: 280px; padding-top: 16px; min-height: 100vh; background-color: var(--background);">
-  <div style="padding: 24px; max-width: 1440px; margin: 0 auto; display:flex; flex-direction:column; gap:24px;">
-
-    <!-- Snapshot Information Section -->
-    <section class="relative overflow-hidden rounded-xl border p-xl" style="background-color: var(--surface-container-lowest); box-shadow: var(--shadow-elev);">
-      <div class="absolute" style="top:0; left:0; width:4px; height:100%; background-color: var(--primary);"></div>
-      <div class="flex justify-between items-end gap-md" style="position:relative; z-index:10; flex-wrap: wrap;">
-        <div style="max-width: 48rem; display:flex; flex-direction:column; gap:8px;">
-          <div class="flex items-center gap-sm">
-            <span class="material-symbols-outlined" style="color: var(--primary); font-variation-settings:'FILL' 1;">history</span>
-            <span style="font-size:12px; font-weight:600; letter-spacing:0.1em; color: var(--primary);">HISTORICAL FORENSIC RECORD</span>
-          </div>
-          <h1 style="margin:0; font-size:32px; line-height:40px; letter-spacing:-0.01em; font-weight:600; color: var(--on-surface);">FIRMWARE_INTEGRITY_CHECK_04</h1>
-          <p style="margin:0; color: var(--on-surface-variant); font-size:16px; line-height:24px;">
-            Post-boot memory state capture following UART-0 access violation alert. Includes full hex dump of stack memory and detected structures for integrity verification.
-          </p>
+    <!-- ===== TOP APP BAR ===== -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <span class="logo">WireSploit</span>
+            <nav class="main-nav">
+                <a href="#">Dashboard</a>
+                <a href="#" class="active">Metrics</a>
+                <a href="#">Logs</a>
+                <a href="#">View</a>
+            </nav>
         </div>
-        <div class="rounded-lg border p-md" style="background-color: var(--surface-container-low); min-width: 240px;">
-          <div style="font-size:12px; font-weight:600; letter-spacing:0.05em; color: var(--on-surface-variant); opacity:0.7; margin-bottom:4px;">CAPTURE TIMESTAMP</div>
-          <div class="mono" style="font-size:14px; color: var(--on-surface); letter-spacing:-0.01em;">2023-10-31 14:22:01.402</div>
-          <div class="flex items-center gap-sm mt-md" style="color: var(--on-surface-variant); opacity:0.7;">
-            <span class="material-symbols-outlined" style="font-size:16px;">lock</span>
-            <span style="font-size:14px;">Read-Only Archive</span>
-          </div>
+        <div class="topbar-search">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search logs, memory addresses, or symbols...">
         </div>
-      </div>
-    </section>
-
-    <!-- Snapshot Timeline -->
-    <section class="rounded-card border overflow-hidden flex flex-col" style="background-color: var(--surface-container-lowest); height:64px;">
-      <div class="flex items-center gap-md px-md py-2 border-b" style="background-color: var(--surface-container-low); height:100%;">
-        <div class="flex items-center gap-sm shrink-0">
-          <span class="material-symbols-outlined" style="color: var(--primary); font-size:18px;">history</span>
-          <h3 style="margin:0; font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color: var(--on-surface);">History</h3>
-        </div>
-        <div style="height:24px; width:1px; background-color: var(--outline-variant);"></div>
-        <div class="flex-1 flex items-center justify-between px-md relative">
-          <div class="absolute" style="left:16px; right:16px; height:1px; background-color: var(--outline-variant); opacity:0.5; top:50%; transform:translateY(-50%);"></div>
-          <div class="relative flex items-center gap-sm" style="z-index:10;">
-            <div style="width:10px; height:10px; border-radius:9999px; border:1px solid var(--outline-variant); background-color: var(--surface-container-highest);"></div>
-            <div style="font-size:9px; font-weight:700; color: var(--outline);">24-8-2025</div>
-          </div>
-          <div class="relative flex items-center gap-sm" style="z-index:10;">
-            <div style="width:10px; height:10px; border-radius:9999px; border:1px solid var(--outline-variant); background-color: var(--surface-container-highest);"></div>
-            <div style="font-size:9px; font-weight:700; color: var(--outline);">9:13 am</div>
-          </div>
-          <div class="relative flex items-center gap-sm" style="z-index:10;">
-            <div style="width:10px; height:10px; border-radius:9999px; border:1px solid color-mix(in srgb, var(--error) 50%, transparent); background-color: color-mix(in srgb, var(--error) 20%, transparent);"></div>
-            <div style="font-size:9px; font-weight:700; color: var(--error);">14:31 pm</div>
-          </div>
-          <div class="relative flex items-center gap-sm" style="z-index:10;">
-            <div class="relative">
-              <div class="animate-ping absolute" style="inset:0; border-radius:9999px; background-color: color-mix(in srgb, var(--primary) 40%, transparent);"></div>
-              <div style="width:12px; height:12px; border-radius:9999px; border:1px solid var(--primary); background-color: var(--primary);"></div>
+        <div class="topbar-right">
+            <button class="icon-btn new-session-btn">
+                <span class="material-symbols-outlined">add</span>
+                <span>New Session</span>
+            </button>
+            <div class="recording-badge">
+                <span class="recording-dot"></span>
+                <span>Recording</span>
             </div>
-            <div style="font-size:9px; font-weight:700; color: var(--primary);">SNAP_04 (ACTIVE)</div>
-          </div>
+            <button class="stop-btn">Stop Session</button>
+            <div class="divider"></div>
+            <button id="themeToggle" class="theme-toggle-btn"><span class="material-symbols-outlined">dark_mode</span></button>
+            <button class="icon-btn"><span class="material-symbols-outlined">settings</span></button>
+            <div class="avatar">OP</div>
         </div>
-        <div style="height:24px; width:1px; background-color: var(--outline-variant);"></div>
-        <button class="flex items-center gap-xs px-sm py-1 rounded shrink-0" style="background-color: color-mix(in srgb, var(--primary-container) 20%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent); font-size:9px; font-weight:900; text-transform:uppercase;">
-          <span class="material-symbols-outlined" style="font-size:14px;">add_a_photo</span> Snapshot
-        </button>
-      </div>
-    </section>
+    </header>
 
-    <!-- Main Workspace -->
-    <section class="rounded-card border overflow-hidden flex flex-col" style="background-color: var(--surface-container-lowest); height:750px; box-shadow: var(--shadow-elev);">
-      <!-- Workspace Top Toolbar -->
-      <header class="flex justify-between items-center px-md py-2 border-b" style="background-color: var(--surface-container-low); flex-wrap: wrap; gap:8px;">
-        <div class="flex items-center gap-md" style="flex-wrap: wrap;">
-          <div class="flex items-center gap-sm" style="margin-right:16px;">
-            <span class="material-symbols-outlined" style="color: var(--primary); font-size:20px;">memory_alt</span>
-            <h2 style="margin:0; font-size:16px; font-weight:700; color: var(--on-surface);">Memory Workspace</h2>
-          </div>
-          <div class="flex items-center gap-sm" style="background-color: color-mix(in srgb, var(--primary-container) 20%, transparent); border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); border-radius:4px; padding: 4px 8px;">
-            <span class="material-symbols-outlined" style="color: var(--primary); font-size:16px;">sync</span>
-            <span style="font-size:11px; font-weight:700; text-transform:uppercase; color: var(--primary);">Correlated to: UART-0 [0x08000000]</span>
-          </div>
-          <div class="flex items-center gap-xs ml-md">
-            <div style="height:6px; width:96px; background-color: var(--surface-container-highest); border-radius:9999px; overflow:hidden;">
-              <div style="height:100%; width:76%; background-color: var(--primary);"></div>
-            </div>
-            <span style="font-size:10px; font-weight:700; text-transform:uppercase; color: var(--on-surface-variant);">76% Reconstruction Confidence</span>
-          </div>
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Workspace</h2>
+            <p>Mariam (Admin)</p>
         </div>
-        <div class="flex items-center gap-md">
-          <div class="flex border rounded-lg overflow-hidden" style="height:32px;">
-            <button class="px-sm border-r" style="font-size:11px; font-weight:700; text-transform:uppercase; background-color: var(--surface-container-high); color: var(--on-surface); border:none; border-right:1px solid var(--outline-variant);">Search</button>
-            <button class="px-sm border-r" style="font-size:11px; font-weight:700; text-transform:uppercase; background:none; color: var(--on-surface-variant); border:none; border-right:1px solid var(--outline-variant);">Go To</button>
-            <button class="px-sm" style="font-size:11px; font-weight:700; text-transform:uppercase; background:none; color: var(--on-surface-variant); border:none;">Export</button>
-          </div>
-          <div style="height:24px; width:1px; background-color: var(--outline-variant);"></div>
-          <button class="rounded" style="padding:6px 12px; background-color: var(--primary-container); color: var(--on-primary-container); font-weight:700; font-size:11px; text-transform:uppercase; border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);">Compare Session</button>
+        <nav class="sidebar-nav">
+            <a href="#" class="active"><span class="material-symbols-outlined">wysiwyg</span>Sessions</a>
+            <a href="snapshots.html"><span class="material-symbols-outlined">insights</span>Snapshots</a>
+            <a href="#"><span class="material-symbols-outlined">settings</span>Settings</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="#" class="logout-link"><span class="material-symbols-outlined">logout</span>Logout</a>
         </div>
-      </header>
+    </aside>
 
-      <!-- 3-Way Split -->
-      <div class="flex-1 flex border-b" style="overflow:hidden; flex-wrap: nowrap;">
-        <!-- Left: Hex Editor -->
-        <div class="flex-2 flex flex-col border-r" style="overflow:hidden;">
-          <div class="flex" style="gap:16px; background-color: var(--surface-container); padding: 4px 16px; border-bottom:1px solid var(--outline-variant); color: var(--outline); font-weight:700; font-size:10px; text-transform:uppercase;">
-            <div style="width:80px;">Address</div>
-            <div class="flex-1 flex justify-between">
-              <div class="flex" style="gap:8px;"><span>00</span><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></div>
-              <div class="flex" style="gap:8px;"><span>08</span><span>09</span><span>0A</span><span>0B</span><span>0C</span><span>0D</span><span>0E</span><span>0F</span></div>
-            </div>
-            <div style="width:128px;">ASCII</div>
-          </div>
-          <div class="flex-1 overflow-y-auto mono p-md" style="font-size:12px; background-color: var(--surface-container-lowest); display:flex; flex-direction:column; gap:2px;">
-            <!-- Modified row -->
-            <div class="flex" style="gap:16px; padding:2px 0 2px 16px; margin-left:-16px; background-color: color-mix(in srgb, var(--error) 10%, transparent); border-left:2px solid var(--error);">
-              <div style="width:80px; color: var(--error); font-weight:700;">08000000</div>
-              <div class="flex-1 flex justify-between">
-                <div class="flex" style="gap:8px;">
-                  <span class="rounded" style="background-color: color-mix(in srgb, var(--error) 80%, transparent); color: var(--on-error); padding:0 2px;">DE</span>
-                  <span class="rounded" style="background-color: color-mix(in srgb, var(--error) 80%, transparent); color: var(--on-error); padding:0 2px;">AD</span>
-                  <span class="rounded" style="background-color: color-mix(in srgb, var(--error) 80%, transparent); color: var(--on-error); padding:0 2px;">BE</span>
-                  <span class="rounded" style="background-color: color-mix(in srgb, var(--error) 80%, transparent); color: var(--on-error); padding:0 2px;">EF</span>
-                  <span style="color: var(--on-surface-variant); opacity:0.5;">00</span><span style="color: var(--on-surface-variant); opacity:0.5;">00</span><span style="color: var(--on-surface-variant); opacity:0.5;">00</span><span style="color: var(--on-surface-variant); opacity:0.5;">00</span>
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <!-- Snapshot Information Section -->
+        <section class="snapshot-info">
+            <div class="info-accent"></div>
+            <div class="info-content">
+                <div class="info-header">
+                    <span class="material-symbols-outlined">history</span>
+                    <span>HISTORICAL FORENSIC RECORD</span>
                 </div>
-                <div class="flex" style="gap:8px;">
-                  <span style="color: var(--on-surface-variant); opacity:0.5;">FF</span><span style="color: var(--on-surface-variant); opacity:0.5;">FF</span><span style="color: var(--on-surface-variant); opacity:0.5;">FF</span><span style="color: var(--on-surface-variant); opacity:0.5;">FF</span>
-                  <span style="color: var(--on-surface);">CA</span><span style="color: var(--on-surface);">FE</span><span style="color: var(--on-surface);">BA</span><span style="color: var(--on-surface);">BE</span>
+                <h1>FIRMWARE_INTEGRITY_CHECK_04</h1>
+                <p>Post-boot memory state capture following UART-0 access violation alert. Includes full hex dump of stack memory and detected structures for integrity verification.</p>
+            </div>
+            <div class="info-meta">
+                <div class="meta-label">CAPTURE TIMESTAMP</div>
+                <div class="meta-value mono">2023-10-31 14:22:01.402</div>
+                <div class="meta-lock">
+                    <span class="material-symbols-outlined">lock</span>
+                    <span>Read-Only Archive</span>
                 </div>
-              </div>
-              <div style="width:128px; color: var(--error); font-weight:700; border-left:1px solid var(--outline-variant); padding-left:16px; opacity:0.5;">.... .... .... ....</div>
             </div>
-            <!-- Selection sample -->
-            <div class="flex" style="gap:16px; padding:2px 0; background-color: color-mix(in srgb, var(--primary-container) 30%, transparent);">
-              <div style="width:80px; color: var(--outline); opacity:0.4;">08000010</div>
-              <div class="flex-1 flex justify-between">
-                <div class="flex" style="gap:8px;">
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">57</span>
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">69</span>
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">72</span>
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">65</span>
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">53</span>
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">70</span>
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">6C</span>
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">6F</span>
+        </section>
+
+        <!-- Snapshot Timeline -->
+        <section class="timeline-bar">
+            <div class="timeline-left">
+                <span class="material-symbols-outlined">history</span>
+                <h3>History</h3>
+            </div>
+            <div class="timeline-divider"></div>
+            <div class="timeline-track">
+                <div class="timeline-line"></div>
+                <div class="timeline-marker">
+                    <div class="timeline-dot"></div>
+                    <span>24-8-2025</span>
                 </div>
-                <div class="flex" style="gap:8px;">
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">69</span>
-                  <span class="rounded" style="background-color: var(--primary); color: var(--on-primary-fixed); padding:0 2px;">74</span>
-                  <span style="color: var(--on-surface-variant); opacity:0.5;">00</span><span style="color: var(--on-surface-variant); opacity:0.5;">01</span>
-                  <span style="color: var(--on-surface-variant); opacity:0.5;">02</span><span style="color: var(--on-surface-variant); opacity:0.5;">03</span><span style="color: var(--on-surface-variant); opacity:0.5;">04</span><span style="color: var(--on-surface-variant); opacity:0.5;">05</span>
+                <div class="timeline-marker">
+                    <div class="timeline-dot"></div>
+                    <span>9:13 am</span>
                 </div>
-              </div>
-              <div style="width:128px; color: var(--primary); font-weight:700; border-left:1px solid var(--outline-variant); padding-left:16px;">WireSploit..</div>
+                <div class="timeline-marker">
+                    <div class="timeline-dot error-dot"></div>
+                    <span style="color: var(--error);">14:31 pm</span>
+                </div>
+                <div class="timeline-marker live-marker">
+                    <div class="timeline-ping"></div>
+                    <div class="timeline-dot live-dot"></div>
+                    <span style="color: var(--primary);">SNAP_04 (ACTIVE)</span>
+                </div>
             </div>
-            <!-- plain rows -->
-            <div class="flex" style="gap:16px; padding:2px 0;">
-              <div style="width:80px; color: var(--outline); opacity:0.3;">08000020</div>
-              <div class="flex-1 flex justify-between">
-                <div class="flex" style="gap:8px;"><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span></div>
-                <div class="flex" style="gap:8px;"><span>00</span><span>00</span><span>00</span><span>00</span><span style="color: var(--on-surface);">40</span><span style="color: var(--on-surface);">E2</span><span style="color: var(--on-surface);">01</span><span>00</span></div>
-              </div>
-              <div style="width:128px; color: var(--on-surface-variant); opacity:0.4; border-left:1px solid var(--outline-variant); padding-left:16px;">........ ....@...</div>
+            <div class="timeline-divider"></div>
+            <button class="snapshot-btn">
+                <span class="material-symbols-outlined">add_a_photo</span> Snapshot
+            </button>
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="workspace">
+            <!-- Workspace Toolbar -->
+            <header class="workspace-toolbar">
+                <div class="toolbar-left">
+                    <div class="toolbar-title">
+                        <span class="material-symbols-outlined">memory_alt</span>
+                        <h2>Memory Workspace</h2>
+                    </div>
+                    <div class="correlation-badge">
+                        <span class="material-symbols-outlined">sync</span>
+                        <span>Correlated to: UART-0 [0x08000000]</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-track">
+                            <div class="confidence-fill" style="width:76%;"></div>
+                        </div>
+                        <span>76% Reconstruction Confidence</span>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <div class="toolbar-actions">
+                        <button class="action-btn active">Search</button>
+                        <button class="action-btn">Go To</button>
+                        <button class="action-btn">Export</button>
+                    </div>
+                    <div class="divider"></div>
+                    <button class="compare-btn">Compare Session</button>
+                </div>
+            </header>
+
+            <!-- 3-Way Split -->
+            <div class="workspace-body">
+
+                <!-- Left: Hex Editor -->
+                <div class="hex-editor">
+                    <div class="hex-header">
+                        <div style="width:80px;">Address</div>
+                        <div class="hex-columns">
+                            <div class="hex-row"><span>00</span><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span></div>
+                            <div class="hex-row"><span>08</span><span>09</span><span>0A</span><span>0B</span><span>0C</span><span>0D</span><span>0E</span><span>0F</span></div>
+                        </div>
+                        <div style="width:128px;">ASCII</div>
+                    </div>
+                    <div class="hex-body mono">
+                        <!-- Modified row -->
+                        <div class="hex-line error-line">
+                            <div style="width:80px; color: var(--error); font-weight:700;">08000000</div>
+                            <div class="hex-values">
+                                <div class="hex-left">
+                                    <span class="hex-highlight-error">DE</span>
+                                    <span class="hex-highlight-error">AD</span>
+                                    <span class="hex-highlight-error">BE</span>
+                                    <span class="hex-highlight-error">EF</span>
+                                    <span style="opacity:0.5;">00</span><span style="opacity:0.5;">00</span><span style="opacity:0.5;">00</span><span style="opacity:0.5;">00</span>
+                                </div>
+                                <div class="hex-right">
+                                    <span style="opacity:0.5;">FF</span><span style="opacity:0.5;">FF</span><span style="opacity:0.5;">FF</span><span style="opacity:0.5;">FF</span>
+                                    <span>CA</span><span>FE</span><span>BA</span><span>BE</span>
+                                </div>
+                            </div>
+                            <div style="width:128px; color: var(--error); font-weight:700; border-left:1px solid var(--outline-variant); padding-left:16px; opacity:0.5;">.... .... .... ....</div>
+                        </div>
+                        <!-- Selection sample -->
+                        <div class="hex-line primary-line">
+                            <div style="width:80px; color: var(--outline); opacity:0.4;">08000010</div>
+                            <div class="hex-values">
+                                <div class="hex-left">
+                                    <span class="hex-highlight-primary">57</span>
+                                    <span class="hex-highlight-primary">69</span>
+                                    <span class="hex-highlight-primary">72</span>
+                                    <span class="hex-highlight-primary">65</span>
+                                    <span class="hex-highlight-primary">53</span>
+                                    <span class="hex-highlight-primary">70</span>
+                                    <span class="hex-highlight-primary">6C</span>
+                                    <span class="hex-highlight-primary">6F</span>
+                                </div>
+                                <div class="hex-right">
+                                    <span class="hex-highlight-primary">69</span>
+                                    <span class="hex-highlight-primary">74</span>
+                                    <span style="opacity:0.5;">00</span><span style="opacity:0.5;">01</span>
+                                    <span style="opacity:0.5;">02</span><span style="opacity:0.5;">03</span><span style="opacity:0.5;">04</span><span style="opacity:0.5;">05</span>
+                                </div>
+                            </div>
+                            <div style="width:128px; color: var(--primary); font-weight:700; border-left:1px solid var(--outline-variant); padding-left:16px;">WireSploit..</div>
+                        </div>
+                        <!-- plain rows -->
+                        <div class="hex-line">
+                            <div style="width:80px; color: var(--outline); opacity:0.3;">08000020</div>
+                            <div class="hex-values">
+                                <div class="hex-left"><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span><span>00</span></div>
+                                <div class="hex-right"><span>00</span><span>00</span><span>00</span><span>00</span><span style="color: var(--on-surface);">40</span><span style="color: var(--on-surface);">E2</span><span style="color: var(--on-surface);">01</span><span>00</span></div>
+                            </div>
+                            <div style="width:128px; color: var(--on-surface-variant); opacity:0.4; border-left:1px solid var(--outline-variant); padding-left:16px;">........ ....@...</div>
+                        </div>
+                        <div class="hex-line">
+                            <div style="width:80px; color: var(--outline); opacity:0.3;">08000030</div>
+                            <div class="hex-values">
+                                <div class="hex-left"><span>48</span><span>65</span><span>6C</span><span>6C</span><span>6F</span><span>20</span><span>57</span><span>6F</span></div>
+                                <div class="hex-right"><span>72</span><span>6C</span><span>64</span><span>21</span><span>00</span><span>00</span><span>00</span><span>00</span></div>
+                            </div>
+                            <div style="width:128px; color: var(--on-surface-variant); opacity:0.4; border-left:1px solid var(--outline-variant); padding-left:16px;">Hello Wo rld!....</div>
+                        </div>
+                    </div>
+                    <!-- Legends -->
+                    <div class="hex-footer">
+                        <div class="legend-item"><span class="legend-dot primary-dot"></span><span>Fully Observed</span></div>
+                        <div class="legend-item"><span class="legend-dot hatched-dot"></span><span>Partially Reconstructed</span></div>
+                        <div class="legend-item"><span class="legend-dot error-dot"></span><span>Modified/Write Event</span></div>
+                    </div>
+                </div>
+
+                <!-- Middle: Data Inspector -->
+                <div class="data-inspector">
+                    <header class="inspector-header">
+                        <span>Data Inspector</span>
+                        <div class="endian-toggle">
+                            <button class="endian-btn active">LE</button>
+                            <button class="endian-btn">BE</button>
+                        </div>
+                    </header>
+                    <div class="inspector-body">
+                        <div class="inspector-rows">
+                            <div class="inspector-row"><span>Binary</span><span class="mono">01010111</span></div>
+                            <div class="inspector-row"><span>uint8</span><span class="mono">87</span></div>
+                            <div class="inspector-row"><span>uint16</span><span class="mono">26967</span></div>
+                            <div class="inspector-row"><span>uint32</span><span class="mono">1768843575</span></div>
+                            <div class="inspector-row"><span>uint64</span><span class="mono">7.962e+18</span></div>
+                            <div class="inspector-row"><span>int32</span><span class="mono">1768843575</span></div>
+                            <div class="inspector-row"><span>Float</span><span class="mono">1.2409e+24</span></div>
+                            <div class="inspector-row"><span>Double</span><span class="mono">1.294e-231</span></div>
+                        </div>
+                        <div class="string-preview">
+                            <span>String Preview</span>
+                            <div class="mono">"WireSploit.Hardware.FW_Version_0.8.2-alpha"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Structures / Patterns -->
+                <div class="structures-panel">
+                    <div class="structures-tabs">
+                        <button class="structures-tab active">Structures</button>
+                        <button class="structures-tab">Patterns</button>
+                        <button class="structures-tab">Bookmarks</button>
+                    </div>
+                    <div class="structures-body">
+                        <div class="structure-item expanded">
+                            <div class="structure-header">
+                                <span class="material-symbols-outlined">expand_more</span>
+                                <span class="material-symbols-outlined" style="color: var(--primary);">view_list</span>
+                                FIRMWARE_HEADER
+                            </div>
+                            <div class="structure-fields">
+                                <div><span>Magic</span><span class="mono" style="color: var(--primary); font-weight:700;">"WIRE"</span></div>
+                                <div><span>Crc32</span><span class="mono">0x4D2B8A1C</span></div>
+                                <div><span>Epoch</span><span class="mono">1689234120</span></div>
+                            </div>
+                        </div>
+                        <div class="structure-item collapsed">
+                            <div class="structure-header">
+                                <span class="material-symbols-outlined">chevron_right</span>
+                                <span class="material-symbols-outlined" style="color: var(--outline);">view_list</span>
+                                UART_CONFIG_BLOCK
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Entropy -->
+                    <div class="entropy-panel">
+                        <span>Memory Entropy</span>
+                        <div class="entropy-chart">
+                            <svg preserveAspectRatio="none" viewBox="0 0 100 40">
+                                <path d="M0 40 Q 10 35, 20 10 T 40 20 T 60 5 T 80 30 T 100 15 L 100 40 L 0 40 Z" fill="color-mix(in srgb, var(--primary) 10%, transparent)"></path>
+                                <path d="M0 40 Q 10 35, 20 10 T 40 20 T 60 5 T 80 30 T 100 15" fill="none" stroke="var(--primary)" stroke-width="1.5"></path>
+                            </svg>
+                            <div class="entropy-label">Shannon: 7.92 (High)</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="flex" style="gap:16px; padding:2px 0;">
-              <div style="width:80px; color: var(--outline); opacity:0.3;">08000030</div>
-              <div class="flex-1 flex justify-between">
-                <div class="flex" style="gap:8px;"><span>48</span><span>65</span><span>6C</span><span>6C</span><span>6F</span><span>20</span><span>57</span><span>6F</span></div>
-                <div class="flex" style="gap:8px;"><span>72</span><span>6C</span><span>64</span><span>21</span><span>00</span><span>00</span><span>00</span><span>00</span></div>
-              </div>
-              <div style="width:128px; color: var(--on-surface-variant); opacity:0.4; border-left:1px solid var(--outline-variant); padding-left:16px;">Hello Wo rld!....</div>
+
+            <!-- Bottom Panel: Parsed Structures Tree -->
+            <div class="workspace-footer">
+                <header class="footer-header">
+                    <span>Parsed Memory Structures</span>
+                    <div>
+                        <span>Auto-Parse: <span style="color: var(--primary);">ENABLED</span></span>
+                        <span class="material-symbols-outlined">settings</span>
+                    </div>
+                </header>
+                <div class="footer-table-wrap">
+                    <table class="parsed-table mono">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Offset</th>
+                                <th>Size</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight:700; display:flex; align-items:center; gap:4px;">
+                                    <span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span> header
+                                </td>
+                                <td>0x0000</td>
+                                <td style="color: var(--outline);">64 bytes</td>
+                                <td>struct</td>
+                                <td style="color: var(--primary);">...</td>
+                            </tr>
+                            <tr class="parsed-subrow">
+                                <td style="padding-left:32px; font-weight:700; color: var(--primary);">version_major</td>
+                                <td>0x0004</td>
+                                <td style="color: var(--outline);">1 byte</td>
+                                <td>u8</td>
+                                <td style="font-weight:700;">0x00</td>
+                            </tr>
+                            <tr class="parsed-subrow">
+                                <td style="padding-left:32px; font-weight:700; color: var(--primary);">version_minor</td>
+                                <td>0x0005</td>
+                                <td style="color: var(--outline);">1 byte</td>
+                                <td>u8</td>
+                                <td style="font-weight:700;">0x08</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight:700; display:flex; align-items:center; gap:4px;">
+                                    <span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span> payload
+                                </td>
+                                <td>0x0040</td>
+                                <td style="color: var(--outline);">Dynamic</td>
+                                <td>u8[]</td>
+                                <td style="color: var(--outline);">[...]</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-          </div>
-          <!-- Legends -->
-          <div class="flex gap-md border-t" style="background-color: var(--surface-container); padding: 6px 16px;">
-            <div class="flex items-center gap-xs"><div style="width:8px; height:8px; border-radius:9999px; background-color: var(--primary);"></div><span style="font-size:9px; font-weight:700; text-transform:uppercase; color: var(--outline);">Fully Observed</span></div>
-            <div class="flex items-center gap-xs"><div class="hatched-pattern" style="width:8px; height:8px; border-radius:9999px;"></div><span style="font-size:9px; font-weight:700; text-transform:uppercase; color: var(--outline);">Partially Reconstructed</span></div>
-            <div class="flex items-center gap-xs"><div style="width:8px; height:8px; border-radius:9999px; background-color: var(--error);"></div><span style="font-size:9px; font-weight:700; text-transform:uppercase; color: var(--outline);">Modified/Write Event</span></div>
-          </div>
-        </div>
+        </section>
 
-        <!-- Middle: Data Inspector -->
-        <div class="flex flex-col border-r" style="width:280px; background-color: var(--surface-container);">
-          <header class="flex justify-between items-center p-sm border-b" style="background-color: var(--surface-container-high);">
-            <span style="font-size:12px; font-weight:600; letter-spacing:0.05em; color: var(--on-surface);">Data Inspector</span>
-            <div class="flex rounded border overflow-hidden" style="background-color: var(--surface-container-highest);">
-              <button style="padding:2px 8px; font-size:9px; font-weight:900; background-color: var(--primary); color: var(--on-primary-fixed); border:none;">LE</button>
-              <button style="padding:2px 8px; font-size:9px; font-weight:900; background:none; color: var(--on-surface-variant); border:none;">BE</button>
+        <!-- Timeline Log Section -->
+        <section class="timeline-log">
+            <header class="log-header">
+                <h3>Timeline Log</h3>
+                <span class="material-symbols-outlined">filter_list</span>
+            </header>
+            <div class="log-body">
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Event</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color: var(--on-surface-variant);">14:21:58</td>
+                            <td style="color: var(--on-surface);">UART Rx Overrun</td>
+                            <td><span class="badge critical">CRITICAL</span></td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--on-surface-variant);">14:21:59</td>
+                            <td style="color: var(--on-surface);">Exception: Vector 0x0C</td>
+                            <td><span class="badge error">ERROR</span></td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--on-surface-variant);">14:22:00</td>
+                            <td style="color: var(--on-surface);">Dumping Stack Ptr: 0x20002F00</td>
+                            <td><span class="badge info">INFO</span></td>
+                        </tr>
+                        <tr>
+                            <td style="color: var(--on-surface-variant);">14:22:01</td>
+                            <td style="color: var(--on-surface);">Snapshot 04 Captured</td>
+                            <td><span class="badge done">DONE</span></td>
+                        </tr>
+                        <tr style="opacity:0.4;">
+                            <td style="color: var(--on-surface-variant);">14:22:15</td>
+                            <td style="color: var(--on-surface);">Core Reset Watchdog</td>
+                            <td><span class="badge pending">PENDING</span></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-          </header>
-          <div class="flex-1 overflow-y-auto p-md" style="background-color: var(--surface-container-lowest); display:flex; flex-direction:column; gap:16px;">
-            <div style="display:flex; flex-direction:column; gap:2px;">
-              <div class="flex justify-between data-inspector-row rounded" style="padding:4px;"><span style="font-size:11px; color: var(--on-surface-variant);">Binary</span><span class="mono" style="font-size:11px; color: var(--on-surface);">01010111</span></div>
-              <div class="flex justify-between data-inspector-row rounded" style="padding:4px;"><span style="font-size:11px; color: var(--on-surface-variant);">uint8</span><span class="mono" style="font-size:11px; color: var(--on-surface);">87</span></div>
-              <div class="flex justify-between data-inspector-row rounded" style="padding:4px;"><span style="font-size:11px; color: var(--on-surface-variant);">uint16</span><span class="mono" style="font-size:11px; color: var(--on-surface);">26967</span></div>
-              <div class="flex justify-between data-inspector-row rounded" style="padding:4px;"><span style="font-size:11px; color: var(--on-surface-variant);">uint32</span><span class="mono" style="font-size:11px; color: var(--on-surface);">1768843575</span></div>
-              <div class="flex justify-between data-inspector-row rounded" style="padding:4px;"><span style="font-size:11px; color: var(--on-surface-variant);">uint64</span><span class="mono" style="font-size:11px; color: var(--on-surface);">7.962e+18</span></div>
-              <div class="flex justify-between data-inspector-row rounded" style="padding:4px;"><span style="font-size:11px; color: var(--on-surface-variant);">int32</span><span class="mono" style="font-size:11px; color: var(--on-surface);">1768843575</span></div>
-              <div class="flex justify-between data-inspector-row rounded" style="padding:4px;"><span style="font-size:11px; color: var(--on-surface-variant);">Float</span><span class="mono" style="font-size:11px; color: var(--on-surface);">1.2409e+24</span></div>
-              <div class="flex justify-between data-inspector-row rounded" style="padding:4px;"><span style="font-size:11px; color: var(--on-surface-variant);">Double</span><span class="mono" style="font-size:11px; color: var(--on-surface);">1.294e-231</span></div>
-            </div>
-            <div class="border-t" style="padding-top:16px;">
-              <span style="font-size:10px; font-weight:700; text-transform:uppercase; color: var(--outline); display:block; margin-bottom:4px;">String Preview</span>
-              <div class="mono rounded border" style="padding:8px; font-size:11px; color: var(--primary); background-color: var(--surface-container); word-break:break-all; line-height:1.6;">"WireSploit.Hardware.FW_Version_0.8.2-alpha"</div>
-            </div>
-          </div>
-        </div>
+        </section>
 
-        <!-- Right: Structures / Patterns -->
-        <div class="flex flex-col" style="width:320px; background-color: var(--surface-container-lowest);">
-          <div class="flex border-b" style="background-color: var(--surface-container-low);">
-            <button class="flex-1 py-2" style="font-size:10px; font-weight:900; text-transform:uppercase; border:none; border-bottom:2px solid var(--primary); background:none; color: var(--primary);">Structures</button>
-            <button class="flex-1 py-2" style="font-size:10px; font-weight:700; text-transform:uppercase; border:none; background:none; color: var(--outline);">Patterns</button>
-            <button class="flex-1 py-2" style="font-size:10px; font-weight:700; text-transform:uppercase; border:none; background:none; color: var(--outline);">Bookmarks</button>
-          </div>
-          <div class="flex-1 overflow-y-auto p-md" style="display:flex; flex-direction:column; gap:16px;">
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <div class="flex items-center gap-xs" style="font-weight:700; font-size:11px; color: var(--on-surface);">
-                <span class="material-symbols-outlined" style="font-size:14px;">expand_more</span>
-                <span class="material-symbols-outlined" style="font-size:14px; color: var(--primary);">view_list</span>
-                FIRMWARE_HEADER
-              </div>
-              <div style="padding-left:24px; display:flex; flex-direction:column; gap:2px;">
-                <div class="flex justify-between" style="font-size:11px;"><span style="color: var(--outline);">Magic</span><span class="mono" style="color: var(--primary); font-weight:700;">"WIRE"</span></div>
-                <div class="flex justify-between" style="font-size:11px;"><span style="color: var(--outline);">Crc32</span><span class="mono" style="color: var(--on-surface);">0x4D2B8A1C</span></div>
-                <div class="flex justify-between" style="font-size:11px;"><span style="color: var(--outline);">Epoch</span><span class="mono" style="color: var(--on-surface);">1689234120</span></div>
-              </div>
-            </div>
-            <div style="opacity:0.4; display:flex; flex-direction:column; gap:8px;">
-              <div class="flex items-center gap-xs" style="font-weight:700; font-size:11px; color: var(--on-surface);">
-                <span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span>
-                <span class="material-symbols-outlined" style="font-size:14px; color: var(--outline);">view_list</span>
-                UART_CONFIG_BLOCK
-              </div>
-            </div>
-          </div>
-          <!-- Entropy -->
-          <div class="border-t p-md flex flex-col" style="height:160px; background-color: var(--surface-container-low);">
-            <span style="font-size:10px; font-weight:700; text-transform:uppercase; color: var(--outline); margin-bottom:8px;">Memory Entropy</span>
-            <div class="flex-1 rounded border relative overflow-hidden" style="background-color: var(--surface-container-lowest); border-color: color-mix(in srgb, var(--outline-variant) 30%, transparent);">
-              <svg class="absolute inset-0" preserveAspectRatio="none" viewBox="0 0 100 40" style="width:100%; height:100%;">
-                <path d="M0 40 Q 10 35, 20 10 T 40 20 T 60 5 T 80 30 T 100 15 L 100 40 L 0 40 Z" fill="color-mix(in srgb, var(--primary) 10%, transparent)"></path>
-                <path d="M0 40 Q 10 35, 20 10 T 40 20 T 60 5 T 80 30 T 100 15" fill="none" stroke="var(--primary)" stroke-width="1.5"></path>
-              </svg>
-              <div class="absolute" style="bottom:4px; right:8px; font-size:8px; font-weight:900; text-transform:uppercase; color: var(--primary);">Shannon: 7.92 (High)</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    </main>
 
-      <!-- Bottom Panel: Parsed Structures Tree -->
-      <div class="flex flex-col" style="height:192px; background-color: var(--surface-container);">
-        <header class="flex justify-between items-center px-md" style="padding-top:6px; padding-bottom:6px; border-bottom:1px solid var(--outline-variant); background-color: var(--surface-container-high);">
-          <span style="font-size:10px; font-weight:700; text-transform:uppercase; color: var(--outline);">Parsed Memory Structures</span>
-          <div class="flex gap-md items-center">
-            <span style="font-size:10px; font-weight:700; color: var(--outline);">Auto-Parse: <span style="color: var(--primary);">ENABLED</span></span>
-            <span class="material-symbols-outlined" style="font-size:16px; color: var(--outline); cursor:pointer;">settings</span>
-          </div>
-        </header>
-        <div class="flex-1 overflow-auto" style="background-color: var(--surface-container-lowest);">
-          <table style="font-size:11px;">
-            <thead class="sticky top-0" style="background-color: var(--surface-container-high); font-size:10px; font-weight:700; text-transform:uppercase; color: var(--outline);">
-              <tr>
-                <th class="px-md py-1 border-r" style="border-color: color-mix(in srgb, var(--outline-variant) 30%, transparent);">Name</th>
-                <th class="px-md py-1 border-r" style="border-color: color-mix(in srgb, var(--outline-variant) 30%, transparent);">Offset</th>
-                <th class="px-md py-1 border-r" style="border-color: color-mix(in srgb, var(--outline-variant) 30%, transparent);">Size</th>
-                <th class="px-md py-1 border-r" style="border-color: color-mix(in srgb, var(--outline-variant) 30%, transparent);">Type</th>
-                <th class="px-md py-1">Value</th>
-              </tr>
-            </thead>
-            <tbody class="mono divide-y" style="color: var(--on-surface-variant);">
-              <tr>
-                <td class="px-md py-1 flex items-center gap-xs" style="font-weight:700; color: var(--on-surface);"><span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span> header</td>
-                <td class="px-md py-1">0x0000</td>
-                <td class="px-md py-1" style="color: var(--outline);">64 bytes</td>
-                <td class="px-md py-1">struct</td>
-                <td class="px-md py-1" style="color: var(--primary);">...</td>
-              </tr>
-              <tr style="background-color: color-mix(in srgb, var(--primary-container) 5%, transparent);">
-                <td class="px-md py-1" style="padding-left:32px; font-weight:700; color: var(--primary);">version_major</td>
-                <td class="px-md py-1">0x0004</td>
-                <td class="px-md py-1" style="color: var(--outline);">1 byte</td>
-                <td class="px-md py-1">u8</td>
-                <td class="px-md py-1" style="font-weight:700; color: var(--on-surface);">0x00</td>
-              </tr>
-              <tr style="background-color: color-mix(in srgb, var(--primary-container) 5%, transparent);">
-                <td class="px-md py-1" style="padding-left:32px; font-weight:700; color: var(--primary);">version_minor</td>
-                <td class="px-md py-1">0x0005</td>
-                <td class="px-md py-1" style="color: var(--outline);">1 byte</td>
-                <td class="px-md py-1">u8</td>
-                <td class="px-md py-1" style="font-weight:700; color: var(--on-surface);">0x08</td>
-              </tr>
-              <tr>
-                <td class="px-md py-1 flex items-center gap-xs" style="font-weight:700; color: var(--on-surface);"><span class="material-symbols-outlined" style="font-size:14px;">chevron_right</span> payload</td>
-                <td class="px-md py-1">0x0040</td>
-                <td class="px-md py-1" style="color: var(--outline);">Dynamic</td>
-                <td class="px-md py-1">u8[]</td>
-                <td class="px-md py-1" style="color: var(--outline);">[...]</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Timeline Log Section -->
-    <section class="rounded-xl border flex flex-col overflow-hidden" style="background-color: var(--surface-container-lowest); height:400px; box-shadow: var(--shadow-elev);">
-      <header class="flex justify-between items-center p-md border-b" style="background-color: var(--surface-container-low);">
-        <h3 style="margin:0; font-weight:700; font-size:16px; color: var(--on-surface);">Timeline Log</h3>
-        <span class="material-symbols-outlined" style="color: var(--on-surface-variant); cursor:pointer;">filter_list</span>
-      </header>
-      <div class="flex-1 overflow-y-auto p-xs">
-        <table style="font-size:14px;">
-          <thead class="sticky top-0" style="background-color: var(--surface-container-lowest);">
-            <tr style="text-transform:uppercase; color: var(--outline);">
-              <th class="p-sm border-b" style="font-size:12px; letter-spacing:0.05em; border-color: color-mix(in srgb, var(--outline-variant) 30%, transparent);">Time</th>
-              <th class="p-sm border-b" style="font-size:12px; letter-spacing:0.05em; border-color: color-mix(in srgb, var(--outline-variant) 30%, transparent);">Event</th>
-              <th class="p-sm border-b" style="font-size:12px; letter-spacing:0.05em; border-color: color-mix(in srgb, var(--outline-variant) 30%, transparent);">Status</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y">
-            <tr>
-              <td class="p-sm" style="color: var(--on-surface-variant);">14:21:58</td>
-              <td class="p-sm" style="color: var(--on-surface);">UART Rx Overrun</td>
-              <td class="p-sm"><span class="badge-pill" style="background-color: var(--error-container); color: var(--on-error-container); border: 1px solid color-mix(in srgb, var(--error) 20%, transparent);">CRITICAL</span></td>
-            </tr>
-            <tr>
-              <td class="p-sm" style="color: var(--on-surface-variant);">14:21:59</td>
-              <td class="p-sm" style="color: var(--on-surface);">Exception: Vector 0x0C</td>
-              <td class="p-sm"><span class="badge-pill" style="background-color: var(--error-container); color: var(--on-error-container); opacity:0.8; border: 1px solid color-mix(in srgb, var(--error) 20%, transparent);">ERROR</span></td>
-            </tr>
-            <tr>
-              <td class="p-sm" style="color: var(--on-surface-variant);">14:22:00</td>
-              <td class="p-sm" style="color: var(--on-surface);">Dumping Stack Ptr: 0x20002F00</td>
-              <td class="p-sm"><span class="badge-pill" style="background-color: var(--secondary-container); color: var(--on-secondary-container); border: 1px solid color-mix(in srgb, var(--outline-variant) 30%, transparent);">INFO</span></td>
-            </tr>
-            <tr>
-              <td class="p-sm" style="color: var(--on-surface-variant);">14:22:01</td>
-              <td class="p-sm" style="color: var(--on-surface);">Snapshot 04 Captured</td>
-              <td class="p-sm"><span class="badge-pill" style="background-color: var(--tertiary-container); color: var(--on-tertiary-container); border: 1px solid color-mix(in srgb, var(--tertiary-container) 50%, transparent);">DONE</span></td>
-            </tr>
-            <tr style="opacity:0.4;">
-              <td class="p-sm" style="color: var(--on-surface-variant);">14:22:15</td>
-              <td class="p-sm" style="color: var(--on-surface);">Core Reset Watchdog</td>
-              <td class="p-sm"><span class="badge-pill" style="background-color: var(--surface-container-highest); color: var(--on-surface-variant);">PENDING</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </div>
-</main>
-
-<script>
-  const root = document.documentElement;
-  const themeBtn = document.getElementById('themeToggle');
-
-  function applyTheme(mode) {
-    if (mode === 'light') {
-      root.classList.add('light');
-      themeBtn.textContent = 'light_mode';
-    } else {
-      root.classList.remove('light');
-      themeBtn.textContent = 'dark_mode';
-    }
-    localStorage.setItem('wiresploit-theme', mode);
-  }
-
-  const saved = localStorage.getItem('wiresploit-theme') || 'dark';
-  applyTheme(saved);
-
-  themeBtn.addEventListener('click', () => {
-    const isLight = root.classList.contains('light');
-    applyTheme(isLight ? 'dark' : 'light');
-  });
-</script>
-
+    <!-- External JavaScript -->
+    <script src="js/snapshot.js"></script>
 </body>
 </html>

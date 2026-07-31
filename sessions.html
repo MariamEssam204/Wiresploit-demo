@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>WireSploit | Recorded Sessions</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#63738a",
+                        "on-primary-fixed": "#001849",
+                        "on-tertiary-container": "#f6f8ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-background": "#191c1d",
+                        "secondary-container": "#dae2fd",
+                        "surface-container": "#edeeef",
+                        "outline-variant": "#c2c6d8",
+                        "on-secondary-fixed": "#131b2e",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "background": "#f8f9fa",
+                        "outline": "#727687",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#0054d6",
+                        "on-surface": "#191c1d",
+                        "on-secondary-container": "#5c647a",
+                        "on-primary-container": "#f8f7ff",
+                        "tertiary": "#4b5a70",
+                        "surface-bright": "#f8f9fa",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "inverse-primary": "#b3c5ff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "inverse-surface": "#2e3132",
+                        "primary-container": "#0066ff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "secondary": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#424656",
+                        "surface": "#f8f9fa",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-container-high": "#e7e8e9",
+                        "primary": "#0050cb",
+                        "primary-fixed": "#dae1ff",
+                        "on-tertiary": "#ffffff"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        xxl: "24px",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        xxl: "48px",
+                        xs: "4px",
+                        sm: "8px",
+                        "container-max": "1440px",
+                        md: "16px",
+                        base: "8px",
+                        lg: "24px",
+                        gutter: "24px",
+                        xl: "32px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "code-sm": ["JetBrains Mono"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "code-md": ["14px", { lineHeight: "20px", fontWeight: "500" }],
+                        "code-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "label-caps": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/sessions.css">
+
+</head>
+<body class="bg-background font-body-md text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed overflow-hidden h-screen flex flex-col">
+
+    <!-- ===== TOP NAV BAR ===== -->
+    <header class="flex justify-between items-center h-16 w-full px-lg sticky top-0 z-50 bg-surface border-b border-outline-variant">
+        <div class="flex items-center gap-xl">
+            <span class="text-headline-md font-headline-md font-bold text-primary">WireSploit</span>
+            <nav class="hidden md:flex items-center gap-lg">
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Dashboard</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">Metrics</a>
+                <a class="text-primary border-b-2 border-primary pb-1 font-semibold" href="#">Logs</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#">View</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-md">
+            <div class="relative hidden lg:block">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+                <input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all w-64" placeholder="Global search..." type="text">
+            </div>
+            <button class="w-10 h-10 rounded-full hover:bg-surface-variant flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+            </button>
+            <div class="flex items-center gap-2 pl-4 ml-4 border-l border-outline-variant cursor-pointer group">
+                <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-xs">JD</div>
+                <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">account_circle</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+
+        <!-- ===== SIDE NAV BAR ===== -->
+        <aside class="flex flex-col gap-2 p-md w-[280px] h-full bg-surface-container-low border-r border-outline-variant shrink-0">
+            <div class="mb-6 px-4 pt-2">
+                <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Forensic Suite</h2>
+                <p class="text-on-surface-variant text-body-sm">Active Session: #8291</p>
+            </div>
+            <nav class="flex-1 space-y-1">
+                <button class="w-full flex items-center gap-3 bg-secondary-container text-on-secondary-fixed rounded-xl px-4 py-3 font-semibold border-l-4 border-primary transition-all duration-150">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span>Sessions</span>
+                </button>
+                <button class="w-full flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-variant rounded-xl transition-all duration-150">
+                    <span class="material-symbols-outlined">insights</span>
+                    <span>Snapshots</span>
+                </button>
+                <button class="w-full flex items-center gap-3 text-on-surface-variant px-4 py-3 hover:bg-surface-variant rounded-xl transition-all duration-150">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span>Settings</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="flex-1 flex flex-col overflow-hidden bg-background relative">
+
+            <!-- Page Header -->
+            <div class="px-xl pt-xl pb-lg shrink-0">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+                    <div>
+                        <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Recorded Sessions</h1>
+                        <p class="text-on-surface-variant mt-1">Review, export, and analyze forensic data captured across all hardware nodes.</p>
+                    </div>
+                    <div class="flex items-center gap-sm">
+                        <button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-on-surface font-medium hover:bg-surface-container-high transition-colors">
+                            <span class="material-symbols-outlined text-[20px]">cloud_download</span>
+                            Export All
+                        </button>
+                        <button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                            <span class="material-symbols-outlined text-[20px]">history</span>
+                            Real-time Feed
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="flex flex-wrap items-center gap-sm bg-surface-container-lowest p-sm rounded-xl border border-outline-variant shadow-sm">
+                    <div class="relative flex-1 min-w-[200px]">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+                        <input class="w-full pl-10 pr-4 py-2 bg-transparent border-none focus:ring-0 text-body-sm" placeholder="Filter by name, ID or analyst..." type="text" id="sessionSearch">
+                    </div>
+                    <div class="h-8 w-[1px] bg-outline-variant hidden md:block"></div>
+                    <button class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-variant text-on-surface-variant text-body-sm transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                        Last 30 Days
+                        <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-variant text-on-surface-variant text-body-sm transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">router</span>
+                        All Hardware
+                        <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-surface-variant text-on-surface-variant text-body-sm transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">verified_user</span>
+                        Integrity
+                        <span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                    <button class="ml-auto w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-low hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">filter_list</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Data Table Container -->
+            <div class="flex-1 px-xl pb-xl overflow-hidden">
+                <div class="h-full border border-outline-variant rounded-xxl bg-surface-container-lowest overflow-hidden flex flex-col shadow-sm">
+                    <div class="overflow-auto flex-1">
+                        <table class="w-full text-left border-collapse min-w-[1000px]">
+                            <thead class="sticky top-0 bg-surface-container-high z-10 border-b border-outline-variant">
+                                <tr>
+                                    <th class="px-lg py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Session Name</th>
+                                    <th class="px-lg py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Hardware ID</th>
+                                    <th class="px-lg py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Analyst</th>
+                                    <th class="px-lg py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Timestamp</th>
+                                    <th class="px-lg py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Duration</th>
+                                    <th class="px-lg py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Integrity</th>
+                                    <th class="px-lg py-4 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider"></th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/50" id="sessionTableBody">
+                                <!-- Row 1 -->
+                                <tr class="hover:bg-surface-container-low transition-colors group">
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-primary">movie</span>
+                                            <span class="font-semibold text-on-surface">UART_Probe_Alpha_01</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm text-on-surface-variant">WS-ND-8821-X</td>
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-tertiary-container/20 flex items-center justify-center text-[10px] font-bold text-tertiary-container">AR</div>
+                                            <span class="text-body-sm">Alex Rivers</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 text-body-sm text-on-surface-variant">Oct 24, 2023 · 14:22:10</td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm">00:42:15</td>
+                                    <td class="px-lg py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Verified
+                                        </span>
+                                    </td>
+                                    <td class="px-lg py-4 text-right">
+                                        <button class="p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-variant transition-all">
+                                            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr class="hover:bg-surface-container-low transition-colors group">
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-primary">movie</span>
+                                            <span class="font-semibold text-on-surface">SPI_Full_Dump_Rev3</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm text-on-surface-variant">WS-ND-9012-Y</td>
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-secondary-container/50 flex items-center justify-center text-[10px] font-bold text-on-secondary-container">MW</div>
+                                            <span class="text-body-sm">Marcus Wright</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 text-body-sm text-on-surface-variant">Oct 24, 2023 · 11:05:44</td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm">01:12:08</td>
+                                    <td class="px-lg py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-red-100 text-red-700 text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                            Failed
+                                        </span>
+                                    </td>
+                                    <td class="px-lg py-4 text-right">
+                                        <button class="p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-variant transition-all">
+                                            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Row 3 -->
+                                <tr class="hover:bg-surface-container-low transition-colors group">
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-primary">movie</span>
+                                            <span class="font-semibold text-on-surface">JTAG_Boundary_Scan</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm text-on-surface-variant">WS-ND-4456-X</td>
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center text-[10px] font-bold text-primary">SC</div>
+                                            <span class="text-body-sm">Sarah Chen</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 text-body-sm text-on-surface-variant">Oct 23, 2023 · 16:50:12</td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm">00:15:30</td>
+                                    <td class="px-lg py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Verified
+                                        </span>
+                                    </td>
+                                    <td class="px-lg py-4 text-right">
+                                        <button class="p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-variant transition-all">
+                                            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Row 4 -->
+                                <tr class="hover:bg-surface-container-low transition-colors group">
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-primary">movie</span>
+                                            <span class="font-semibold text-on-surface">I2C_Traffic_Monitor</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm text-on-surface-variant">WS-ND-1109-Z</td>
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-tertiary-container/20 flex items-center justify-center text-[10px] font-bold text-tertiary-container">AR</div>
+                                            <span class="text-body-sm">Alex Rivers</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 text-body-sm text-on-surface-variant">Oct 23, 2023 · 09:12:00</td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm">05:44:12</td>
+                                    <td class="px-lg py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Verified
+                                        </span>
+                                    </td>
+                                    <td class="px-lg py-4 text-right">
+                                        <button class="p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-variant transition-all">
+                                            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Row 5 -->
+                                <tr class="hover:bg-surface-container-low transition-colors group">
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-primary">movie</span>
+                                            <span class="font-semibold text-on-surface">CAN_Bus_Fuzzing_Test</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm text-on-surface-variant">WS-ND-9923-X</td>
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-secondary-container/50 flex items-center justify-center text-[10px] font-bold text-on-secondary-container">MW</div>
+                                            <span class="text-body-sm">Marcus Wright</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 text-body-sm text-on-surface-variant">Oct 22, 2023 · 21:30:15</td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm">00:08:45</td>
+                                    <td class="px-lg py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                                            Pending
+                                        </span>
+                                    </td>
+                                    <td class="px-lg py-4 text-right">
+                                        <button class="p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-variant transition-all">
+                                            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Row 6 -->
+                                <tr class="hover:bg-surface-container-low transition-colors group">
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-primary">movie</span>
+                                            <span class="font-semibold text-on-surface">Encrypted_Flash_Access</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm text-on-surface-variant">WS-ND-2001-A</td>
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-primary-container/20 flex items-center justify-center text-[10px] font-bold text-primary">SC</div>
+                                            <span class="text-body-sm">Sarah Chen</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 text-body-sm text-on-surface-variant">Oct 22, 2023 · 14:02:11</td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm">02:22:19</td>
+                                    <td class="px-lg py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-green-100 text-green-700 text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                                            Verified
+                                        </span>
+                                    </td>
+                                    <td class="px-lg py-4 text-right">
+                                        <button class="p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-variant transition-all">
+                                            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- Row 7 -->
+                                <tr class="hover:bg-surface-container-low transition-colors group">
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-3">
+                                            <span class="material-symbols-outlined text-primary">movie</span>
+                                            <span class="font-semibold text-on-surface">Bootloader_Secure_Exfiltration</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm text-on-surface-variant">WS-ND-8821-X</td>
+                                    <td class="px-lg py-4">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-tertiary-container/20 flex items-center justify-center text-[10px] font-bold text-tertiary-container">AR</div>
+                                            <span class="text-body-sm">Alex Rivers</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-4 text-body-sm text-on-surface-variant">Oct 21, 2023 · 18:44:59</td>
+                                    <td class="px-lg py-4 font-code-sm text-code-sm">00:04:12</td>
+                                    <td class="px-lg py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-red-100 text-red-700 text-xs font-semibold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                            Failed
+                                        </span>
+                                    </td>
+                                    <td class="px-lg py-4 text-right">
+                                        <button class="p-2 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-surface-variant transition-all">
+                                            <span class="material-symbols-outlined text-[20px]">more_vert</span>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination Footer -->
+                    <div class="px-lg py-4 bg-surface-container-high border-t border-outline-variant flex items-center justify-between shrink-0">
+                        <div class="text-body-sm text-on-surface-variant">
+                            Showing <span class="font-semibold text-on-surface">1-7</span> of <span class="font-semibold text-on-surface">1,482</span> sessions
+                        </div>
+                        <div class="flex items-center gap-sm">
+                            <button class="px-3 py-1 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors disabled:opacity-50" disabled>
+                                <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                            </button>
+                            <button class="px-3 py-1 rounded-lg bg-primary text-on-primary font-semibold text-body-sm">1</button>
+                            <button class="px-3 py-1 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors text-body-sm">2</button>
+                            <button class="px-3 py-1 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors text-body-sm">3</button>
+                            <span class="px-2 text-on-surface-variant">...</span>
+                            <button class="px-3 py-1 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors text-body-sm">142</button>
+                            <button class="px-3 py-1 rounded-lg border border-outline-variant bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                                <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contextual Stats Bar -->
+            <div class="px-xl pb-xl flex gap-lg">
+                <div class="flex-1 bg-surface-container p-md rounded-xl border border-outline-variant flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined">storage</span>
+                    </div>
+                    <div>
+                        <p class="text-label-caps text-on-surface-variant uppercase">Storage Used</p>
+                        <p class="text-body-md font-bold text-on-surface">4.2 TB / 10 TB</p>
+                    </div>
+                    <div class="flex-1 h-2 bg-surface-container-highest rounded-full mx-lg overflow-hidden">
+                        <div class="h-full bg-primary" style="width: 42%;"></div>
+                    </div>
+                </div>
+                <div class="w-64 bg-surface-container p-md rounded-xl border border-outline-variant flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center text-green-600">
+                        <span class="material-symbols-outlined">task_alt</span>
+                    </div>
+                    <div>
+                        <p class="text-label-caps text-on-surface-variant uppercase">Success Rate</p>
+                        <p class="text-body-md font-bold text-on-surface">94.8%</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="js/sessions.js"></script>
+
+</body>
+</html>
